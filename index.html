@@ -8,35 +8,35 @@
 <style>
 /* ============ 五套主题 ============ */
 [data-theme="festive-red"]{
-  --bg:#2b0d0d; --card:rgba(66,22,22,.78); --border:rgba(255,214,130,.22);
+  --bg:#2b0d0d; --card:rgba(66,22,22,.80); --border:rgba(255,214,130,.26);
   --ink:#fff6ec; --ink-2:#ecc9b6; --input:rgba(0,0,0,.22);
   --accent:#f5b544; --accent-2:#ef6a5a; --gold:#f5b544; --danger:#ff9b8a;
-  --blob1:rgba(239,68,68,.26); --blob2:rgba(245,181,68,.20); --blob3:rgba(190,30,30,.22);
+  --blob1:rgba(239,68,68,.28); --blob2:rgba(245,181,68,.22); --blob3:rgba(190,30,30,.24);
   --shadow:0 16px 40px rgba(0,0,0,.45);
 }
 [data-theme="dark-tech"]{
-  --bg:#070b14; --card:rgba(20,29,43,.72); --border:rgba(255,255,255,.11);
+  --bg:#070b14; --card:rgba(20,29,43,.74); --border:rgba(255,255,255,.13);
   --ink:#eef3f8; --ink-2:#98a6b8; --input:rgba(255,255,255,.06);
   --accent:#2dd4bf; --accent-2:#a78bfa; --gold:#f5b544; --danger:#f87171;
   --blob1:rgba(45,212,191,.20); --blob2:rgba(167,139,250,.18); --blob3:rgba(59,130,246,.16);
   --shadow:0 16px 40px rgba(0,0,0,.5);
 }
 [data-theme="warm-light"]{
-  --bg:#fbf5ea; --card:rgba(255,255,255,.88); --border:#ecdfc6;
+  --bg:#fbf5ea; --card:rgba(255,255,255,.90); --border:#ecdfc6;
   --ink:#2b2620; --ink-2:#6b6152; --input:#fff;
   --accent:#e08a3c; --accent-2:#1f7a70; --gold:#d99a2b; --danger:#c0392b;
   --blob1:rgba(224,138,60,.16); --blob2:rgba(31,122,112,.13); --blob3:rgba(217,154,43,.15);
   --shadow:0 12px 32px rgba(120,85,35,.16);
 }
 [data-theme="neon-purple"]{
-  --bg:#0d0718; --card:rgba(32,21,50,.72); --border:rgba(196,141,255,.18);
+  --bg:#0d0718; --card:rgba(32,21,50,.74); --border:rgba(196,141,255,.20);
   --ink:#f3edff; --ink-2:#a99bc4; --input:rgba(255,255,255,.06);
   --accent:#c084fc; --accent-2:#22d3ee; --gold:#fbbf24; --danger:#fb7185;
   --blob1:rgba(192,132,252,.20); --blob2:rgba(34,211,238,.15); --blob3:rgba(236,72,153,.13);
   --shadow:0 16px 40px rgba(0,0,0,.5);
 }
 [data-theme="ocean-blue"]{
-  --bg:#061a2b; --card:rgba(14,42,64,.74); --border:rgba(125,211,252,.18);
+  --bg:#061a2b; --card:rgba(14,42,64,.76); --border:rgba(125,211,252,.20);
   --ink:#eaf6ff; --ink-2:#8fb6cf; --input:rgba(0,0,0,.24);
   --accent:#22d3ee; --accent-2:#38bdf8; --gold:#fbbf24; --danger:#fb7185;
   --blob1:rgba(34,211,238,.18); --blob2:rgba(56,189,248,.16); --blob3:rgba(14,116,144,.2);
@@ -47,7 +47,7 @@ html{scroll-behavior:smooth;}
 body{
   font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.7; min-height:100vh;
-  transition:background .35s,color .35s; padding-bottom:96px;
+  transition:background .35s,color .35s; padding-bottom:104px;
 }
 .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;}
 .aurora i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.9;animation:drift 20s ease-in-out infinite alternate;}
@@ -59,21 +59,24 @@ body{
   50%{transform:translate(6vw,4vh) scale(1.12);}
   100%{transform:translate(-4vw,8vh) scale(.95);}
 }
-.wrap{max-width:840px;margin:0 auto;padding:0 16px;}
-button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px;}
+button{font-family:inherit;}
 
-/* ============ 顶部导航 ============ */
-header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
-.nav-inner{max-width:840px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+/* ============ 顶部导航（吸顶） ============ */
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 84%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;letter-spacing:.5px;white-space:nowrap;}
 .brand em{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;}
+.clock{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);background:var(--input);border:1px solid var(--border);border-radius:999px;padding:6px 13px;white-space:nowrap;}
+.clock .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);}
+.clock b{color:var(--ink);font-weight:600;letter-spacing:.5px;}
 .seg{display:flex;background:var(--input);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;}
-.seg button{border:none;background:transparent;color:var(--ink-2);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;transition:.25s;}
+.seg button{border:none;background:transparent;color:var(--ink-2);padding:7px 18px;border-radius:999px;font-size:13px;font-weight:500;transition:.25s;}
 .seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent);}
 .tabs{display:flex;gap:6px;}
-.tab{border:1px solid var(--border);background:var(--input);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--ink-2);transition:.2s;}
+.tab{border:1px solid var(--border);background:var(--input);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--ink-2);transition:.2s;}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
-.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;}
 .icon-btn:active{transform:scale(.92);}
 
@@ -90,15 +93,21 @@ header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--
 .sw-5{background:linear-gradient(135deg,#061a2b,#22d3ee,#38bdf8);}
 
 /* ============ Hero ============ */
-.hero{padding:34px 4px 18px;text-align:center;}
+.hero{padding:36px 4px 20px;text-align:center;}
 .hero .tag{display:inline-block;background:var(--input);border:1px solid var(--border);color:var(--accent);font-size:12px;letter-spacing:3px;padding:6px 18px;border-radius:999px;margin-bottom:18px;}
-.hero h1{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;line-height:1.45;}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:31px;font-weight:900;line-height:1.45;}
 .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;}
 @keyframes shine{to{background-position:200% center;}}
 .hero p{margin-top:12px;color:var(--ink-2);font-size:14px;}
-.hero .meta{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.hero .meta{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
 .hero .meta div{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 16px;font-size:13px;backdrop-filter:blur(10px);}
 .hero .meta b{color:var(--accent);}
+
+/* 当前板块条 */
+.section-bar{display:flex;align-items:center;gap:12px;margin:6px 0 18px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.section-bar .lbl{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;color:var(--accent);white-space:nowrap;}
+.section-bar .desc{color:var(--ink-2);font-size:13px;flex:1;min-width:160px;}
+.section-bar .pill{font-size:11.5px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:999px;padding:4px 12px;white-space:nowrap;}
 
 /* ============ 卡片 ============ */
 .card{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px;backdrop-filter:blur(12px);animation:fade .35s ease;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
@@ -107,13 +116,13 @@ header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--
 .card .sub{color:var(--ink-2);font-size:13px;margin-bottom:16px;}
 
 /* ============ 模块按钮（翻译 / 作文通用） ============ */
-.passage-tabs{display:flex;gap:8px;margin:22px 0 14px;overflow-x:auto;padding-bottom:4px;}
-.ptab{flex:1;min-width:108px;border:1px solid var(--border);background:var(--card);border-radius:18px;padding:13px 8px;text-align:center;cursor:pointer;transition:.25s;backdrop-filter:blur(10px);}
-.ptab .cn{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;color:var(--ink);}
-.ptab .en{font-size:11px;color:var(--ink-2);margin-top:2px;}
-.ptab.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 6px 22px color-mix(in srgb,var(--accent) 30%,transparent);animation:tabGlow 2.4s ease-in-out infinite;}
+.passage-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px;}
+.ptab{border:1px solid var(--border);background:var(--card);border-radius:18px;padding:15px 10px;text-align:center;cursor:pointer;transition:.25s;backdrop-filter:blur(10px);}
+.ptab .cn{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;color:var(--ink);line-height:1.4;}
+.ptab .en{font-size:11px;color:var(--ink-2);margin-top:3px;}
+.ptab.active{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent),0 6px 22px color-mix(in srgb,var(--accent) 30%,transparent);animation:tabGlow 2.4s ease-in-out infinite;}
 .ptab.active .cn{color:var(--accent);}
-@keyframes tabGlow{0%,100%{box-shadow:0 0 0 1px var(--accent),0 6px 18px color-mix(in srgb,var(--accent) 22%,transparent);}50%{box-shadow:0 0 0 1px var(--accent),0 6px 28px color-mix(in srgb,var(--accent) 42%,transparent);}}
+@keyframes tabGlow{0%,100%{box-shadow:0 0 0 1.5px var(--accent),0 6px 18px color-mix(in srgb,var(--accent) 22%,transparent);}50%{box-shadow:0 0 0 1.5px var(--accent),0 6px 28px color-mix(in srgb,var(--accent) 42%,transparent);}}
 .passage-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
 .passage-chip{font-family:"Noto Serif SC",serif;font-weight:900;font-size:18px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:14px;padding:8px 14px;letter-spacing:1px;}
 .passage-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--ink-2);letter-spacing:.5px;}
@@ -179,45 +188,61 @@ header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--
 .policy-box p:last-child{margin-bottom:0;}
 .policy-box b{color:var(--gold);}
 
+/* 范文 */
+.model-wrap{margin-top:6px;}
+.model-toggle{width:100%;justify-content:center;}
+.model-panel{margin-top:12px;background:var(--input);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 15px;animation:flipIn .35s ease;}
+.model-panel .label{font-size:11px;color:var(--accent);letter-spacing:2px;display:block;}
+.model-panel .en{font-size:14px;margin-top:6px;line-height:1.8;}
+.model-panel .zh{font-size:13px;color:var(--ink-2);margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);line-height:1.8;}
+.model-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;}
+
 .deep-card{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),color-mix(in srgb,var(--accent-2) 10%,var(--card)));border:1px solid var(--border);border-radius:22px;padding:24px;margin:22px 0 18px;box-shadow:var(--shadow);}
 .deep-card h2{font-size:20px;margin-bottom:6px;}
 .deep-card .sub{color:var(--ink-2);font-size:13px;margin-bottom:14px;}
 .deep-card .pt{font-size:13.5px;margin-bottom:12px;}
 .deep-card .pt b{color:var(--accent);}
 
-/* ============ Toast ============ */
-#toastBox{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:90vw;pointer-events:none;}
-.toast{background:var(--card);border:1px solid var(--border);color:var(--ink);border-radius:14px;padding:11px 18px;font-size:13.5px;box-shadow:var(--shadow);backdrop-filter:blur(14px);animation:toastIn .25s ease;display:flex;gap:8px;align-items:center;}
+/* ============ Toast（小而精致，不压内容） ============ */
+#toastBox{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:7px;align-items:center;width:max-content;max-width:88vw;pointer-events:none;}
+.toast{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--border);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.28);backdrop-filter:blur(14px);animation:toastIn .25s ease;display:flex;gap:8px;align-items:center;max-width:88vw;}
 .toast.error{border-color:var(--danger);color:var(--danger);}
 .toast.success{border-color:var(--accent);color:var(--accent);}
 .toast.out{animation:toastOut .25s ease forwards;}
-@keyframes toastIn{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
-@keyframes toastOut{to{opacity:0;transform:translateY(-12px);}}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px);}}
 @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 
-/* ============ 开机动画 ============ */
+/* ============ 开机动画（倒计时 5→1） ============ */
 #splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .5s ease,transform .5s ease;}
 #splash.hide{opacity:0;transform:scale(1.06);pointer-events:none;}
 .splash-inner{text-align:center;padding:0 24px;max-width:560px;}
-.splash-badge{display:inline-block;background:var(--input);border:1px solid var(--border);color:var(--accent);letter-spacing:4px;font-size:12px;padding:6px 16px;border-radius:999px;margin-bottom:26px;animation:fadeUp .7s ease both;}
+.splash-badge{display:inline-block;background:var(--input);border:1px solid var(--border);color:var(--accent);letter-spacing:4px;font-size:12px;padding:6px 16px;border-radius:999px;margin-bottom:24px;animation:fadeUp .7s ease both;}
 .splash-inner h1{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:900;line-height:1.5;animation:fadeUp .8s .1s ease both;}
 .splash-inner h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;}
 .splash-inner p{margin-top:16px;color:var(--ink-2);font-size:14px;animation:fadeUp .8s .2s ease both;}
-.splash-bar{width:200px;height:4px;border-radius:99px;background:var(--input);margin:26px auto 0;overflow:hidden;}
+.count-wrap{margin:26px auto 0;width:120px;height:120px;position:relative;display:flex;align-items:center;justify-content:center;}
+.count-ring{position:absolute;inset:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 35%,transparent);}
+.count-num{font-family:"Noto Serif SC",serif;font-weight:900;font-size:52px;color:var(--accent);text-shadow:0 0 22px color-mix(in srgb,var(--accent) 55%,transparent);animation:numPop .9s ease both;}
+@keyframes numPop{0%{opacity:0;transform:scale(.4);}55%{opacity:1;transform:scale(1.12);}100%{opacity:1;transform:scale(1);}}
+.count-tip{margin-top:14px;font-size:12.5px;color:var(--ink-2);letter-spacing:1px;}
+.splash-bar{width:200px;height:4px;border-radius:99px;background:var(--input);margin:22px auto 0;overflow:hidden;}
 .splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:bar 1.4s ease-in-out infinite;}
 @keyframes bar{0%{transform:translateX(-100%);}100%{transform:translateX(500%);}}
-#skipBtn{margin-top:26px;background:transparent;border:1px solid var(--border);color:var(--ink-2);border-radius:999px;padding:10px 22px;font-size:13px;animation:fadeUp .8s .3s ease both;}
+#skipBtn{margin-top:22px;background:transparent;border:1px solid var(--border);color:var(--ink-2);border-radius:999px;padding:10px 22px;font-size:13px;animation:fadeUp .8s .3s ease both;}
 #skipBtn:active{transform:scale(.95);}
 
 /* ============ 固定版权栏 ============ */
-footer{position:fixed;bottom:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 16px;text-align:center;}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 16px;text-align:center;}
 footer .copyright{font-family:"Noto Serif SC",serif;font-size:14px;color:var(--ink);letter-spacing:1px;margin-bottom:3px;}
 footer .sub{font-size:11.5px;color:var(--ink-2);}
 
-@media (max-width:560px){
-  .hero h1{font-size:23px;}
+@media (max-width:640px){
+  .hero h1{font-size:24px;}
   .nav-inner{gap:8px;}
   .tabs{order:3;width:100%;justify-content:center;}
+  .passage-tabs{gap:8px;}
+  .ptab .cn{font-size:14px;}
   .ans{margin-left:0;}
   .ref-card{margin-left:0;}
   .splash-inner h1{font-size:25px;}
@@ -240,6 +265,7 @@ footer .sub{font-size:11.5px;color:var(--ink-2);}
       <button class="tab" data-section="essay">作文指导</button>
     </div>
     <div class="nav-right">
+      <div class="clock" id="clock"><span class="dot"></span><span>北京时间 <b id="clockText">--:--:--</b></span></div>
       <div class="theme-pop">
         <button class="icon-btn" id="themeBtn" title="切换主题（共 5 套）">🎨</button>
         <div class="theme-menu" id="themeMenu">
@@ -258,10 +284,10 @@ footer .sub{font-size:11.5px;color:var(--ink-2);}
   <section class="hero">
     <span class="tag">CET-4 / CET-6 备考助手</span>
     <h1>2026年12月 <span>翻译 · 作文</span> 专项训练</h1>
-    <p>逐句朗读 · 自测打分 · 翻牌揭晓 · 题干解答 · 命题深度剖析</p>
+    <p>逐句朗读 · 自测打分 · 翻牌揭晓 · 范文对照 · 命题深度剖析</p>
     <div class="meta">
       <div>翻译 <b>6 篇</b> · 逐句 100 分制</div>
-      <div>作文 <b>6 题</b> · 思路 + 政策解读</div>
+      <div>作文 <b>6 题</b> · 范文 + 政策解读</div>
       <div>低分告警 <b>自动播报</b></div>
     </div>
   </section>
@@ -270,18 +296,23 @@ footer .sub{font-size:11.5px;color:var(--ink-2);}
 
 <footer>
   <div class="copyright">网站开发者：胡毅　版权所有，侵权必究</div>
-  <div class="sub">2026年12月 CET-4 / CET-6 备考助手 · 译文与评分仅供参考，以正式阅卷标准为准</div>
+  <div class="sub">2026年12月 CET-4 / CET-6 备考助手 · 译文与范文仅供参考，以正式阅卷标准为准</div>
 </footer>
 
 <div id="toastBox"></div>
 <audio id="warnAudio" src="回家吧好不好.mp3" preload="auto"></audio>
 
-<!-- 开机动画 -->
+<!-- 开机动画：倒计时 5 秒自动进入，可跳过 -->
 <div id="splash">
   <div class="splash-inner">
     <span class="splash-badge">CET-4 / CET-6</span>
     <h1>2026年12月<br><span>英语四六级真题回顾</span></h1>
     <p>翻译 · 作文 · 逐句朗读 · 自测打分 · 命题剖析</p>
+    <div class="count-wrap">
+      <div class="count-ring"></div>
+      <div class="count-num" id="countNum">5</div>
+    </div>
+    <div class="count-tip" id="countTip">5 秒后自动进入主页</div>
     <div class="splash-bar"><i></i></div>
     <button id="skipBtn">直接进入 →</button>
   </div>
@@ -296,11 +327,29 @@ function toast(msg, type="info"){
   setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),250);},2200);
 }
 
+/* ==================== 北京时间 ==================== */
+function tickClock(){
+  const d=new Date();
+  const t=d.toLocaleTimeString("zh-CN",{hour12:false});
+  const el=document.getElementById("clockText");
+  if(el) el.textContent=t;
+}
+tickClock(); setInterval(tickClock,1000);
+
 /* ==================== 数据 ==================== */
 const DATA = {
 cet4:{
   translate:[
-    {cn:"算盘",en:"The Abacus",sentences:[
+    {cn:"算盘",en:"The Abacus",
+     analysis:[
+       {h:"命题背景 · 为什么考算盘",p:"算盘属于“中国传统器物与科技智慧”类题材，命题者希望考查考生用英语向外介绍中国发明、数学工具与传统技艺的能力。它不是单纯的物品描写，而是借一件老工具呈现中华古代的计算智慧与数学文化。"},
+       {h:"考试大纲要求",p:"四级翻译为汉译英段落，要求译文准确通顺、基本传递原意，重点考查词汇运用、句法结构、语篇连贯以及文化负载词的处理；允许个别专有名词音译与意译结合，但整体意思必须清楚。"},
+       {h:"政策与时代导向（2026）",p:"教育部大学英语课程坚持以文化比较引导学生加深对中华文化的理解、继承中华优秀文化、增强文化自信，要求学生能用英语讲好中国故事、传播中华文化。算盘正是这种“传统智慧具象化”的载体：把中国古代如何计数、运算、启发智力讲清楚，本身就是文化传播的一部分。"},
+       {h:"反押题与深层含义",p:"备考常押节日、饮食、服饰等热门题材，算盘以“科技器物”切入，刻意避开模板化表达，检验真实组句能力。其深层含义在于：传统文化不只是民俗符号，也包含科技发明与思维方式；考查算盘，是引导考生重新认识传统科技文化的价值，而不是背几个文化名词。"},
+       {h:"历年真题脉络",p:"近年四级翻译高频围绕中国传统文化（节日、饮食、建筑、技艺、节气、传说）与社会美德选材，句式以短句并列、简单复合句为主，词汇难度适中。器物类工具与技艺一直是反复出现的方向。"},
+       {h:"备考落点",p:"按主题积累传统文化工具、数学与智力类词汇；练习“先拆中文长句、再逐句组英文”；重点核对时态、主谓一致、被动语态与固定搭配；遇到文化词先保证意思清楚，再追求表达地道。"}
+     ],
+     sentences:[
       {zh:"算盘（abacus）起源于中国，是世界上最古老的手动计算工具。",
        en:"The abacus, which originated in China, is the oldest manual calculating tool in the world.",
        kw:["abacus","originated","china","oldest","manual","calculating tool"]},
@@ -316,8 +365,17 @@ cet4:{
       {zh:"有些地区已将其纳入小学课程。",
        en:"Some regions have included it in primary school curricula.",
        kw:["primary school","curriculum","include"]}
-    ]},
-    {cn:"一方有难",en:"Mutual Aid in Disasters",sentences:[
+     ]},
+    {cn:"一方有难",en:"Mutual Aid in Disasters",
+     analysis:[
+       {h:"命题背景 · 为什么考这篇",p:"本篇属于“传统美德与社会价值观”题材，围绕“一方有难、八方支援”的互助精神展开。命题者关注的是中国人如何在灾害面前彼此救济、团结同心，考查把抽象美德转化为具体英文表达的能力。"},
+       {h:"考试大纲要求",p:"四级汉译英要求译文准确通顺、语篇连贯，能正确处理并列短句与因果、递进关系；美德类题材常包含救济、救援、团结等词汇，需要考生准确选用搭配。"},
+       {h:"政策与时代导向（2026）",p:"翻译命题落实立德树人、弘扬集体主义与团结精神。当代抗震救灾、人道援助与邻里互助，既是社会生活现实，也是国家形象叙事的一部分；用英语讲清中国人在困难面前相互扶持的故事，符合讲好中国故事的育人导向。"},
+       {h:"反押题与深层含义",p:"题目没有选宏大成就，而从一句美德俗语切入，避免考生套用现成套话。深层考查的是：能否把“齐心协力、共渡难关、伸出援手”这类抽象精神，落到具体的英文句子与搭配上；重点不是辞藻华丽，而是意思准确、逻辑清楚。"},
+       {h:"历年真题脉络",p:"近年四级多次出现互助、诚信、孝道、谦让等美德题材，句式以并列短句和简单复合句为主，常出现地震、洪水、物资、救援等现实语境。"},
+       {h:"备考落点",p:"积累互助、救援、团结、捐款捐物类词汇；练习并列短句的英译与被动语态；注意“政府—组织人员—社会力量”这一层次在英文中的连贯表达。"}
+     ],
+     sentences:[
       {zh:"“一方有难、八方支援”是中华民族的传统美德。",
        en:"“When one side is in trouble, help comes from all sides” is a traditional virtue of the Chinese nation.",
        kw:["trouble","help comes from all sides","traditional virtue","chinese nation"]},
@@ -336,8 +394,17 @@ cet4:{
       {zh:"这些都充分体现了中华民族团结一心战胜困难的精神。",
        en:"All these fully demonstrate the spirit of the Chinese nation uniting as one to overcome difficulties.",
        kw:["demonstrate","unite","overcome difficulties","spirit"]}
-    ]},
-    {cn:"月老",en:"The Matchmaker God Yuelao",sentences:[
+     ]},
+    {cn:"月老",en:"The Matchmaker God Yuelao",
+     analysis:[
+       {h:"命题背景 · 为什么考月老",p:"本篇属于“民间传说与民俗文化”题材，围绕月老牵红线的婚恋传说展开。命题者希望考查考生用英语描述中国民俗形象、象征意象与传统婚俗细节的能力。"},
+       {h:"考试大纲要求",p:"四级翻译要求文化负载词与专有名词处理得当，译文连贯；传说类题材常含比喻、象征与习俗描写，需要考生把“白发老人、红线、红绸带”等细节自然地译成英文。"},
+       {h:"政策与时代导向（2026）",p:"在传承中华优秀传统文化、推动民俗当代表达的背景下，婚恋传说承载着中国人对美好爱情与婚姻家庭的向往。用英语介绍月老与传统婚俗，是向世界说明中国婚恋文化与家庭观念的一个切口。"},
+       {h:"反押题与深层含义",p:"题目避开常见的节日、人物传说，选择婚恋民俗，检验细节描写的英译能力。深层含义在于：民俗文化不仅是故事，更是一套象征体系；考生要能把“红线象征姻缘、红绸带象征婚姻美满”这类文化隐喻转换为英文表达，而不是逐字硬译。"},
+       {h:"历年真题脉络",p:"传说、神话、民俗与节日是四级翻译的常客，多围绕人物形象、道具象征与传统仪式展开，词汇难度适中，强调细节准确。"},
+       {h:"备考落点",p:"积累民俗、婚恋、服饰与仪式类词汇；注意比喻和象征表达的转换；练习把中文长句拆成英文短句，保证人物—道具—寓意三层信息清楚。"}
+     ],
+     sentences:[
       {zh:"在中国，月老（Yuelao）的传说源远流长，深受人们喜爱。",
        en:"In China, the legend of Yuelao has a long history and is deeply loved by people.",
        kw:["legend","yuelao","long history","loved"]},
@@ -356,16 +423,6 @@ cet4:{
       {zh:"月老的传说承载着人们对美好爱情的向往和追求。",
        en:"The legend of Yuelao carries people's longing for and pursuit of true love.",
        kw:["longing","pursuit","love"]}
-    ]}
-  ],
-  translateDeep:[
-    {title:"四级翻译 · 命题深度剖析",sub:"结合考试大纲、育人导向、时代热点与历年真题脉络",
-     pts:[
-      {h:"大纲要求",p:"四级翻译为汉译英段落，题材涉及中国文化、历史、社会发展与日常生活；要求译文准确通顺、基本传递原意，重点考查词汇运用、句法结构、语篇连贯以及文化负载词的处理能力。"},
-      {h:"政策与育人导向",p:"翻译命题落实立德树人，推动中华优秀传统文化对外传播；本批三篇分别对应器物文化（算盘）、传统美德（一方有难、八方支援）、民间传说（月老），引导考生用英语讲中国故事、传递中国价值。"},
-      {h:"时代热点",p:"题目紧扣文化自信、传统美德传承与民俗文化当代表达：传统文化工具如何被重新认识、互助精神如何在当代延续、民间婚俗传说如何承载人们对美好生活的向往。"},
-      {h:"历年真题脉络",p:"近年四级翻译高频围绕中国传统文化（节日、饮食、建筑、技艺、节气、传说）与社会美德（互助、诚信、孝道等）选材，句式以短句并列、简单复合句为主，词汇难度适中，偶有专有名词需要音译或意译结合。"},
-      {h:"备考方向",p:"按主题积累传统文化与美德类词汇；练习“先拆中文长句、再逐句组英文”；重点核对时态、主谓一致、被动语态与固定搭配；遇到文化词先保证意思清楚，再追求表达地道。"}
      ]}
   ],
   essay:{
@@ -381,7 +438,18 @@ cet4:{
        ],
        pattern:"学习态度类谚语，按“他人长处 → 自身不足 → 持续学习”展开；历年四级多次出现俗语、名言英译的观点论证题。",
        why:"大纲要求考生就一般话题阐明观点并给出论据；育人导向倡导谦逊好学、终身成长，呼应建设学习型社会的时代要求；题目把传统智慧与当代青年的学习态度结合起来考查。",
-       advice:"准备 2–3 个校园或身边人物的例子；先解释谚语内涵再展开论证，避免通篇只做字面翻译；注意主谓一致与连接词使用。"
+       advice:"准备 2–3 个校园或身边人物的例子；先解释谚语内涵再展开论证，避免通篇只做字面翻译；注意主谓一致与连接词使用。",
+       analysis:[
+         {h:"命题背景 · 为什么考这句谚语",p:"本题属于学习态度与个人修养类话题。命题者选取《论语》中的名言，意在考查考生能否先解释传统智慧的内涵，再围绕“谦逊、好学、博采众长”展开观点论证，引导考生反思自身的学习心态。"},
+         {h:"大纲与能力要求",p:"四级写作要求就一般话题写出结构完整、语意清楚、文字通顺的短文（不少于 120 词），考查观点阐述、举例论证、语篇组织与语言准确性。本题区分度主要在论据是否具体、层次是否清楚。"},
+         {h:"政策与时代导向（2026）",p:"建设学习型社会、倡导终身学习是国家明确方向；课程思政引领下，大学英语作文坚持立德树人，把谦逊好学、开放包容等品质作为价值引导。用英语谈“虚心求教”，既是语言训练，也是学习态度的自我梳理。"},
+         {h:"反押题与深层含义",p:"题目没有给热点事件，而回到传统格言，避免考生套用时事模板。深层含义在于：真正的成长来自承认他人长处、放下自我中心；命题希望考生意识到，学习不只是课堂知识，更是一种向身边一切人事物开放的态度。"},
+         {h:"历年脉络与备考",p:"四级作文以校园与个人成长话题为主，近年多次出现汉语谚语英译的观点论证题：先解释寓意，再举例支撑，最后总结升华。准备校园、个人成长两类通用素材，多练段落衔接，避免模板堆砌和语法错误。"}
+       ],
+       model:{
+         en:"As the ancient saying goes, \"When three people walk together, there is always someone I can learn from.\" This proverb, from The Analects, reminds us that every person has strengths worth learning from, and an open mind is the first step to growth.\n\nIn campus life, we can easily find such teachers. A classmate may excel at logical thinking, another at writing or communication, while teachers and seniors offer valuable experience. By listening to different people, we can make up for our own shortcomings and broaden our horizons.\n\nTo sum up, pride blinds us, while humility lights the way forward. If we keep a learning attitude toward everyone around us, we can continuously improve ourselves and better cooperate in teams and society.",
+         zh:"古语有云：“三人行，必有我师焉。”这句出自《论语》的话提醒我们，每个人身上都有值得学习的长处，开放的心态是成长的第一步。在校园生活中，这样的老师随处可见：有的同学擅长逻辑思维，有的擅长写作或沟通，老师和学长也提供宝贵经验。倾听不同的人，我们能弥补不足、拓宽视野。总之，骄傲使人盲目，谦逊照亮前路；若对身边每个人都保持学习的心态，我们就能不断进步，并在团队与社会中更好地协作。"
+       }
       },
       {no:"2",cn:"三百六十行，行行出状元",
        en:"Among 360 trades, every trade has its own master.",
@@ -394,7 +462,18 @@ cet4:{
        ],
        pattern:"职业观类谚语，按“释义 → 岗位事例 → 择业态度”展开；近年真题关注劳动观、职业选择与个人价值实现。",
        why:"呼应劳动教育、职业平等与工匠精神的政策导向；引导青年树立正确择业观，不唯学历、不挑岗位，倡导爱岗敬业；与当代多元化就业、技能人才受尊重的社会热点相契合。",
-       advice:"积累 trade, master, craftsmanship, dedication 等表达；例子要具体可感，避免空喊口号；结尾落到个人择业态度。"
+       advice:"积累 trade, master, craftsmanship, dedication 等表达；例子要具体可感，避免空喊口号；结尾落到个人择业态度。",
+       analysis:[
+         {h:"命题背景 · 为什么考职业观",p:"本题属于劳动观与职业选择类话题。谚语强调行业平等、岗位成才，命题者希望引导考生思考：职业价值由贡献决定，而非由标签决定，并据此表达自己的择业态度。"},
+         {h:"大纲与能力要求",p:"四级作文要求观点明确、论据充分、结构完整；本题需要先解释谚语，再用工匠、技术能手、服务标兵等事例支撑，最后落到个人择业观，考查论证层次与语言表达。"},
+         {h:"政策与时代导向（2026）",p:"劳动教育、工匠精神与技能人才受尊重是政策明确导向；在多元化就业背景下，国家倡导不唯学历、爱岗敬业，培养大批高素质技术技能人才。题目把传统俗语与当代择业观结合，回应“职业平等、劳动光荣”的价值要求。"},
+         {h:"反押题与深层含义",p:"题目避开热门科技或经济话题，回到劳动观念，防止考生套时事范文。深层含义在于：社会分工不同，但贡献没有高低；命题希望考生摆脱“唯热门、唯学历”的择业误区，理解专注与坚持在任何岗位上都能成就价值。"},
+         {h:"历年脉络与备考",p:"近年真题关注职业选择、劳动价值与个人实现；结构多为释义—事例—态度。积累 craftsmanship、dedication、trade 等表达，例子具体可感，结尾落到个人择业态度，避免空喊口号。"}
+       ],
+       model:{
+         en:"Every trade can produce a master, and no profession is inherently superior to another. The proverb \"Among 360 trades, every trade has its own master\" teaches us that dedication and craftsmanship can turn any job into an outstanding one.\n\nToday, great craftsmen and skilled technicians win respect not by famous titles, but by focusing on their work and persevering. Ordinary people who devote themselves to service posts, factories or farms can also become role models. The value of a position lies in the contribution it makes, not in its label.\n\nFor college students, this means we should not blindly follow popular careers. Instead, we should choose according to our interests and abilities, work hard and strive for excellence. Only by taking our posts seriously can we build a worthwhile career.",
+         zh:"行行出状元，职业本无高低贵贱之分。“三百六十行，行行出状元”告诉我们，专注与匠心能让任何岗位诞生佼佼者。如今，大国工匠、技术能手不靠头衔，而靠专注与坚持赢得尊重；在服务岗、车间、田间埋头苦干的普通人也能成为榜样。岗位的价值取决于贡献，而非标签。对大学生而言，不必盲从热门方向，而应结合兴趣与能力择业，脚踏实地、精益求精；只有认真对待岗位，才能成就有价值的事业。"
+       }
       },
       {no:"3",cn:"三个臭皮匠，顶个诸葛亮",
        en:"Three cobblers with their wits combined equal Zhuge Liang.",
@@ -407,24 +486,34 @@ cet4:{
        ],
        pattern:"团队合作类谚语，按“释义 → 团队事例 → 合作价值”展开；校园话题与团队协作是四级作文高频素材。",
        why:"考查合作与团队主题，呼应集体主义教育与团队精神培养；现代社会复杂任务越来越依赖协作完成，题目以中国俗语体现“用英语讲中国文化”的命题方向。",
-       advice:"积累 cooperation, teamwork, combined wisdom, complement 等词；例子可来自小组作业或社会实践；结尾强调合作对个人与团队的双重价值。"
+       advice:"积累 cooperation, teamwork, combined wisdom, complement 等词；例子可来自小组作业或社会实践；结尾强调合作对个人与团队的双重价值。",
+       analysis:[
+         {h:"命题背景 · 为什么考团队协作",p:"本题属于集体主义与团队合作类话题。谚语强调普通人的智慧汇集起来可以胜过个人才智，命题者希望考生论证协作与集思广益的力量，反思个人英雄主义的局限。"},
+         {h:"大纲与能力要求",p:"四级写作要求观点清晰、论据具体、段落衔接自然。本题需先释义，再用小组课题、团队项目等事例说明分工互补如何解决难题，最后总结合作对个人与团队的双重价值。"},
+         {h:"政策与时代导向（2026）",p:"集体主义教育与团队精神培养是育人要求；现代复杂任务、跨学科项目与社会服务都越来越依赖协作。用英语讨论团队合作，呼应“团结协作、共同奋斗”的价值导向，也贴近大学生校园与社会实践场景。"},
+         {h:"反押题与深层含义",p:"题目以俗语入题，避免考生套用个人奋斗类范文。深层含义在于：个人能力有限，学会倾听、合作与分享才能凝聚更大力量；命题希望考生理解，团队成就中包含每个人的贡献，集体智慧是解决复杂问题的关键。"},
+         {h:"历年脉络与备考",p:"校园话题与团队协作是四级作文高频素材，结构多为释义—事例—合作价值。积累 cooperation、complement、combined wisdom 等表达，例子可来自小组作业或社会实践，结尾强调协作的双重价值。"}
+       ],
+       model:{
+         en:"Wisdom shared by ordinary people can outshine that of a single genius. The saying \"Three cobblers with their wits combined equal Zhuge Liang\" highlights the power of teamwork and collective wisdom.\n\nIn group projects and team assignments, members divide tasks, discuss ideas and complement one another's weaknesses. Problems that an individual cannot solve are often worked out through joint effort. Modern work, too, increasingly relies on cross-team cooperation rather than personal heroism.\n\nNo one knows everything. If we learn to listen, cooperate and share, we can gather stronger forces and reach bigger goals. Teamwork benefits both the individual and the whole group, and it remains an essential quality in study and society.",
+         zh:"众人的智慧汇集起来，也能胜过最聪明的人。“三个臭皮匠，顶个诸葛亮”凸显了团队协作与集体智慧的力量。在小组课题和团队任务中，成员分工讨论、互补长短，个人无法解决的难题往往能靠合力攻克；现代工作也越来越依赖跨团队协作，而非单打独斗。没有人无所不知，学会倾听、合作与分享，才能凝聚更强的力量、达成更大目标。协作对个人与团队都有益，是学习与社会中必备的品质。"
+       }
       }
-    ],
-    deep:[
-      {title:"四级作文 · 命题深度剖析",sub:"结合考试大纲、育人导向、时代热点与历年真题脉络",
-       pts:[
-        {h:"大纲要求",p:"四级写作要求能就一般话题写出结构完整、语意清楚、文字通顺的短文（不少于 120 词）；考查观点阐述、举例论证、语篇组织与语言准确性。"},
-        {h:"政策与育人导向",p:"作文命题坚持立德树人，弘扬传统智慧与正确价值观：谦逊好学、敬业平等、团结协作，都是青年成长中需要确立的品质；题目把传统谚语作为载体，兼顾语言考查与价值引导。"},
-        {h:"时代热点",p:"话题对应终身学习与学习型社会、多元就业与技能成才、团队协作与集体智慧，均与大学生当下的学习、择业和校园生活直接相关。"},
-        {h:"历年真题脉络",p:"四级作文以校园与个人成长话题为主，近年多次出现汉语谚语 / 俗语英译的观点论证题：要求先解释寓意，再举例支撑，最后总结升华；结构相对固定，区分度主要在论据质量与语言表达。"},
-        {h:"备考方向",p:"积累常见谚语的标准译法；熟练掌握“释义—例证—升华”三段式框架；准备校园、社会、个人成长三类通用素材；平时多练段落衔接，避免模板堆砌和语法错误。"}
-       ]}
     ]
   }
 },
 cet6:{
   translate:[
-    {cn:"国潮",en:"Guochao Trend",sentences:[
+    {cn:"国潮",en:"Guochao Trend",
+     analysis:[
+       {h:"命题背景 · 为什么考国潮",p:"国潮属于“当代文化消费与品牌认同”类宏观题材，连接传统文化与现代设计、国内市场与海外传播。命题者考查考生用英语解释一种社会文化现象的能力：国潮是什么、因何流行、走向何方。"},
+       {h:"考试大纲要求",p:"六级翻译题材更宏观，涉及国家发展、社会经济、科技文化、生态民生；要求较高的书面表达、逻辑衔接与抽象概念转换能力，译文需正式、连贯、用词准确，现象解释类长句是考查重点。"},
+       {h:"政策与时代导向（2026）",p:"在文化自信、国际传播能力建设与消费升级的背景下，国潮是中国文化元素产业化、品牌化并走向海外的典型样本；“十五五”规划建议提出拓展入境消费，国潮承担着让世界感受中国设计魅力、推动中华文化国际传播的作用。"},
+       {h:"反押题与深层含义",p:"题目没有考历史名城、传统技艺等老题材，而选当代消费现象，刻意避开文化名词堆砌。深层含义在于：文化认同不只体现在怀旧，也体现在年轻人用现代设计重新表达传统；国潮走向海外，正是文化自信与国际传播能力的现实体现。"},
+       {h:"历年真题脉络",p:"六级翻译常考经济发展、社会变迁、文化现象、民生工程等正式题材；长句多、无主句多、概念词多，常出现“源于、得益于、与此同时”等逻辑连接，对分层与正式词汇要求更高。"},
+       {h:"备考落点",p:"跟踪文化消费、品牌出海、国际传播类热点；积累品牌、文化元素、设计、传播等正式词汇；练习因果、转折连接与无主句处理，熟悉现象解释类段落的英文组织方式。"}
+     ],
+     sentences:[
       {zh:"近年来，国潮（Guochao）成为中国消费市场的一大亮点，深受年轻一代的推崇和喜爱。",
        en:"In recent years, Guochao has become a highlight of China's consumer market, highly praised and loved by the younger generation.",
        kw:["guochao","consumer market","highlight","younger generation","praised","loved"]},
@@ -440,8 +529,17 @@ cet6:{
       {zh:"与此同时，借助短视频和社交媒体，国潮正走向海外，让世界感受中国产品设计的独特魅力，推动中华文化的国际传播。",
        en:"Meanwhile, with the help of short videos and social media, Guochao is going global, letting the world feel the unique charm of Chinese product design and promoting the international communication of Chinese culture.",
        kw:["meanwhile","short video","social media","going global","unique charm","product design","international communication","chinese culture"]}
-    ]},
-    {cn:"旅游强国",en:"Building a Strong Tourism Nation",sentences:[
+     ]},
+    {cn:"旅游强国",en:"Building a Strong Tourism Nation",
+     analysis:[
+       {h:"命题背景 · 为什么考旅游规划",p:"本篇属于“国家发展规划与文旅融合”类宏观题材，围绕旅游强国建设规划展开，涉及惠民原则、新技术应用、绿色发展、免签政策与入境旅游。命题者考查考生用英语转述政策文件、概括举措与目标的能力。"},
+       {h:"考试大纲要求",p:"六级翻译要求正式连贯、逻辑分层清楚；规划文件体裁常含年份、原则、举措与目标表述，政策术语多，要求考生准确转换无主句、被动句与因果并列结构。"},
+       {h:"政策与时代导向（2026）",p:"近年国家推进文旅深度融合，《乡村全面振兴规划（2024—2027年）》实施文化产业赋能乡村振兴、乡村文旅深度融合工程；免签政策扩容、入境旅游升温、绿色发展与惠民共享都是规划重点。题目正是这一战略话语在语言考试中的投射。"},
+       {h:"反押题与深层含义",p:"题目以“规划文件”体裁入题，而非描写单一景点，避开旅游名词套话。深层含义在于：文旅发展既是经济工程，也是民生工程与文化对外展示；考查旅游规划，是要求考生把国家层面的惠民、绿色、开放叙事转化为规范英文，对应国家形象的对外叙述。"},
+       {h:"历年真题脉络",p:"六级常考民生工程、发展规划、社会变迁等正式题材；常出现年份、数据与举措表述，对逻辑分层和正式书面语要求高，句式以长句和并列复合句为主。"},
+       {h:"备考落点",p:"积累规划、惠民、绿色、免签、航线、入境游客等术语；熟悉年份与政策举措的规范表达；练习无主句与被动语态、因果转折连接，保证规划内容层次清楚。"}
+     ],
+     sentences:[
       {zh:"2025年中国政府颁布了旅游强国建设规划，绘就了未来五年旅游业发展的清晰路线图。",
        en:"In 2025, the Chinese government issued a plan for building a strong tourism country, drawing a clear roadmap for the tourism industry's development over the next five years.",
        kw:["2025","government","issued","tourism plan","roadmap","next five years"]},
@@ -457,8 +555,17 @@ cet6:{
       {zh:"规划的实施不仅能满足广大民众对美好生活的向往，促进国家的经济发展，同时也向世界展示多姿多彩的中华文化。",
        en:"The implementation of the plan will not only satisfy people's longing for a better life and promote national economic development, but also show the world the colorful Chinese culture.",
        kw:["implementation","better life","economic development","colorful","chinese culture","world"]}
-    ]},
-    {cn:"脱贫攻坚战",en:"The Fight Against Poverty",sentences:[
+     ]},
+    {cn:"脱贫攻坚战",en:"The Fight Against Poverty",
+     analysis:[
+       {h:"命题背景 · 为什么考脱贫攻坚",p:"本篇属于“发展成就与减贫经验”类宏观题材，回顾中国脱贫攻坚战的历程、举措与成效。命题者考查考生用英语叙述重大成就、概括措施—成效—意义三层信息的能力。"},
+       {h:"考试大纲要求",p:"六级翻译要求抽象成就叙事连贯、用词准确、逻辑清晰；成就类题材常含措施、成果与国际意义，需要考生正确处理被动语态、因果衔接与正式书面表达。"},
+       {h:"政策与时代导向（2026）",p:"乡村振兴与共同富裕是长期战略，巩固拓展脱贫攻坚成果是现实要求；中国减贫经验不仅是国内发展成就，也是国际传播与南南合作的重要素材。用英语讲清脱贫攻坚，体现对国家发展道路与治理成就的理解。"},
+       {h:"反押题与深层含义",p:"题目考重大成就而非生活琐事，检验正式书面语与叙事层次。深层含义在于：减贫靠的是精准帮扶、产业培育与技能提升等扎实措施，而非口号；命题希望考生理解“措施—成效—意义”的逻辑，并把中国智慧、减贫贡献对外准确表达。"},
+       {h:"历年真题脉络",p:"六级常考经济发展、社会工程、民生改善等成就题材；长句多、政策术语多，常出现年份、数据与举措表述，对分层和正式词汇要求更高。"},
+       {h:"备考落点",p:"积累基础设施、精准帮扶、特色产业、技能培训、稳定增收等词汇；练习被动语态与因果衔接；熟悉“措施—成效—国际意义”的段落组织，避免把成就题材写成零散句子堆砌。"}
+     ],
+     sentences:[
       {zh:"2012年，中国开启了规模空前的脱贫攻坚战。",
        en:"In 2012, China launched an unprecedented campaign against poverty.",
        kw:["2012","launched","unprecedented","campaign","poverty"]},
@@ -477,16 +584,6 @@ cet6:{
       {zh:"通过一系列有力措施，中国到2020年底完成了消除绝对贫困的艰巨任务，为世界减贫事业贡献了中国智慧。",
        en:"Through a series of effective measures, China completed the arduous task of eliminating absolute poverty by the end of 2020, contributing Chinese wisdom to the global cause of poverty reduction.",
        kw:["measures","eliminated absolute poverty","end of 2020","contribute","chinese wisdom","poverty reduction","world"]}
-    ]}
-  ],
-  translateDeep:[
-    {title:"六级翻译 · 命题深度剖析",sub:"结合考试大纲、国家战略、时代热点与历年真题脉络",
-     pts:[
-      {h:"大纲要求",p:"六级翻译题材更宏观，涉及国家发展、社会经济、科技文化、生态民生；要求较高的书面表达、逻辑衔接与抽象概念转换能力，译文需正式、连贯、用词准确。"},
-      {h:"政策与国家导向",p:"翻译命题服务于展现国家发展成就与国际形象，呼应文化自信、高质量发展、对外开放、乡村振兴、共同富裕等战略话语；本批三篇覆盖文化消费、文旅规划与减贫成就，都是国家叙事的典型侧面。"},
-      {h:"时代热点",p:"国潮对应文化认同与消费升级；旅游强国规划对应文旅融合、绿色发展、免签开放与入境旅游；脱贫攻坚战对应减贫成果巩固与中国经验对外分享，均为近年高关注度议题。"},
-      {h:"历年真题脉络",p:"六级翻译常考经济发展、社会变迁、历史文化、生态环境、民生工程等正式题材；长句多、无主句多、政策术语多，常出现年份、数据与举措表述，对逻辑分层和正式词汇要求更高。"},
-      {h:"备考方向",p:"跟踪经济、科技、文化、生态、民生等发展热点；积累正式书面词汇；重点练习无主句与被动语态处理、因果转折等逻辑连接词；熟悉年份、数据与政策术语的规范表达。"}
      ]}
   ],
   essay:{
@@ -502,7 +599,18 @@ cet6:{
        ],
        pattern:"现象 + 问题 + 对策型议论文，先描述挑战，再分析成因，最后给出个人与学校层面的建议；六级常考教育与科技类话题。",
        why:"呼应新文科、新工科建设与科技自立自强的政策背景；人工智能、数字化转型是当下最突出的时代热点，题目引导考生思考技术变革对高等教育和个人成长的影响，思辨要求高于四级。",
-       advice:"积累 technology, discipline, curriculum, adapt, lifelong learning 等词；举例可结合 AI、数字化转型；对策部分分学校与个人两个层面写，层次更清楚。"
+       advice:"积累 technology, discipline, curriculum, adapt, lifelong learning 等词；举例可结合 AI、数字化转型；对策部分分学校与个人两个层面写，层次更清楚。",
+       analysis:[
+         {h:"命题背景 · 为什么考技术变革",p:"本题属于教育与科技变革类思辨话题。命题者关注人工智能、数字化转型对高校学科和职业前景的冲击，要求考生先描述挑战，再分析成因，最后从学校与个人层面提出对策，思辨要求明显高于四级。"},
+         {h:"大纲与能力要求",p:"六级写作要求就较复杂话题展开有深度的论述（不少于 150 词），考查思辨能力、论据支撑、段落层次与书面表达的准确性、得体性。本题需要观点清晰、成因分析到位、对策分层次。"},
+         {h:"政策与时代导向（2026）",p:"新文科、新工科建设与科技自立自强是国家战略背景；人工智能、数字赋能教育是当下最突出的时代热点。题目引导考生思考技术变革对高等教育与个人成长的影响，呼应外语人才自主培养与复合型国际人才培养方向。"},
+         {h:"反押题与深层含义",p:"题目不考单一技术名词，而考学科与技术之间的适应关系，避免考生套科技热点范文。深层含义在于：知识会过时，主动学习与适应能力才是长期竞争力；命题希望考生意识到，学校课程要更新，学生更要树立终身学习观念。"},
+         {h:"历年脉络与备考",p:"六级常考教育、科技、现象解释与问题对策型话题；区分度在于观点是否清晰、论据是否具体、论证是否有层次。熟悉教育与技术类话题，对策分学校与个人两层，举例可结合 AI 与数字化转型，避免口号化。"}
+       ],
+       model:{
+         en:"Rapidly evolving technology is now reshaping education and the job market. College disciplines are facing the challenge of keeping pace with such changes, and knowledge itself becomes outdated at an accelerating speed.\n\nThe rise of artificial intelligence and digital transformation calls for interdisciplinary thinking and updated curricula. Schools must renew course content and learning methods, while students need to stay proactive and adapt to new tools. Those who rely on static knowledge will soon be left behind.\n\nTo meet the challenge, universities should revise their programs in time, and students should embrace technology and form a habit of lifelong learning. Only by moving together with the times can we maintain our competitiveness in a fast-changing society.",
+         zh:"快速演进的技术正在重塑教育与就业市场，高校学科面临跟上技术步伐的挑战，知识更新也在加速。人工智能与数字化转型要求学科交叉思维和课程体系更新：学校需更新教学内容与学习方式，学生则要主动掌握新工具；固守静态知识者很快会被淘汰。应对这一挑战，高校应及时修订课程，学生应主动拥抱技术、树立终身学习观念；唯有与时代同行，才能在快速变化的社会中保持竞争力。"
+       }
       },
       {no:"2",cn:"以高水平英语向世界展示真实全面的中国",
        en:"It's generally acknowledged that with a high proficiency of English, college students are better able to present a true and full picture of China to the world.",
@@ -515,7 +623,18 @@ cet6:{
        ],
        pattern:"观点阐释型议论文，按“承认观点 → 分析桥梁作用 → 结论与行动”展开；文化传播类话题在六级中反复出现。",
        why:"呼应国际传播能力建设与文化自信，是“用外语讲好中国故事”的经典命题；国家提升中华文化影响力、推动文明交流互鉴的战略，落实到青年身上就是外语能力与文化素养的双重要求。",
-       advice:"积累 proficiency, communication, cultural exchange, image 等词；例子可结合留学生交流、对外志愿活动或海外传播实践；注意区分“语言工具”与“文化内容”两个层面。"
+       advice:"积累 proficiency, communication, cultural exchange, image 等词；例子可结合留学生交流、对外志愿活动或海外传播实践；注意区分“语言工具”与“文化内容”两个层面。",
+       analysis:[
+         {h:"命题背景 · 为什么考讲好中国故事",p:"本题属于国际传播与文化交流类话题。命题者把外语能力与对外表达中国形象联系起来，要求考生论证英语水平如何影响跨文化沟通，并思考语言能力背后所需要的文化积淀。"},
+         {h:"大纲与能力要求",p:"六级写作要求论述有深度、论据支撑充分；本题需区分“语言工具”与“文化内容”两个层面：既要有语言能力，又要理解本国文化与现实，再用地道外语对外表达，考查思辨与表达的得体性。"},
+         {h:"政策与时代导向（2026）",p:"加强国际传播能力建设、提升中华文化影响力、推动文明交流互鉴，是国家战略方向；教育部大学英语课程明确要求学生坚持中国立场、具有国际视野，能用英语讲好中国故事、传播中华文化。题目正是这一导向在六级作文中的直接体现。"},
+         {h:"反押题与深层含义",p:"题目不只考语言学习，而考“语言—文化—形象”的链条，避免考生套外语学习范文。深层含义在于：讲好中国故事先要了解中国，语言只是载体；命题希望考生意识到，对外传播需要语言素养与文化积淀双重支撑，消除误解、展现完整立体的形象。"},
+         {h:"历年脉络与备考",p:"文化传播、跨文化交流类话题在六级反复出现；区分度在于是否分清语言与内容两个层面、论据是否具体。积累 proficiency、communication、cultural exchange 等词，例子可结合留学生交流、对外志愿活动或海外传播实践。"}
+       ],
+       model:{
+         en:"Proficiency in English acts as a bridge of cross-cultural communication, and language ability directly affects how accurately and convincingly we express ourselves abroad. It is widely acknowledged that college students with a high level of English can better present a true and full picture of China to the world.\n\nHowever, language alone is not enough. To tell China's story well, we must understand our own culture and reality, and then convey them in authentic English. In cross-cultural exchanges, strong language skills help remove misunderstanding and show a complete, vivid image of the country.\n\nTherefore, students should improve both their language competence and cultural knowledge. In overseas exchanges and volunteer activities, we can spread a true, three-dimensional China and promote mutual understanding among civilizations.",
+         zh:"英语能力是跨文化沟通的桥梁，语言水平直接影响对外表达的准确与说服力。人们普遍认为，具备高水平英语的大学生能更好地向世界展现真实、完整的中国。但仅有语言还不够：要讲好中国故事，先要了解本国文化与现实，再用地道英语表达出来；跨文化交流中，扎实的语言能力有助于消除误解、展现完整生动的国家形象。因此，学生应同时提升语言素养与文化积淀；在对外交流和志愿活动中，传播真实立体的中国，推动文明互鉴。"
+       }
       },
       {no:"3",cn:"个人志向与社会需求结合，方能实现最大潜力",
        en:"College students are increasingly aware that they can realize greatest potentials if they align their personal aspiration with broader needs of society.",
@@ -528,18 +647,19 @@ cet6:{
        ],
        pattern:"价值判断型议论文，按“现象认知 → 道理分析 → 价值升华”展开；青年担当与个人价值是六级常考主题。",
        why:"引导青年把个人理想融入国家发展，呼应就业导向、价值观教育与青年担当要求；在职业选择多元化的背景下，题目强调个人与社会的统一，避免精致利己，鼓励到社会需要的地方成长。",
-       advice:"积累 aspiration, potential, align, contribution, society 等词；避免空谈理想，给出把个人方向对接社会需求的具体方式；结尾落到行动与担当。"
+       advice:"积累 aspiration, potential, align, contribution, society 等词；避免空谈理想，给出把个人方向对接社会需求的具体方式；结尾落到行动与担当。",
+       analysis:[
+         {h:"命题背景 · 为什么考个人与社会",p:"本题属于青年担当与个人价值类价值判断话题。命题者关注个人理想如何对接社会需求，要求考生分析脱离社会需要的局限，以及契合社会需求能获得的动力、平台与价值实现路径。"},
+         {h:"大纲与能力要求",p:"六级写作要求观点有深度、层次清楚；本题需按“现象认知—道理分析—价值升华”展开，论证个人与社会的统一，避免空谈理想，体现思辨能力与书面表达的得体性。"},
+         {h:"政策与时代导向（2026）",p:"价值观教育与青年担当引导考生把个人发展融入国家和社会需要；在职业选择多元化背景下，国家鼓励青年到社会需要的地方成长，避免精致利己。题目呼应就业导向与责任、视野、行动相统一的育人要求。"},
+         {h:"反押题与深层含义",p:"题目不考具体职业选择，而考个人志向与社会需求的关系，避免套个人奋斗范文。深层含义在于：个人价值在贡献他人、服务社会中实现；社会也为个人梦想提供舞台。命题希望考生理解个人与社会是相互成就的关系，把奋斗融入时代与社区。"},
+         {h:"历年脉络与备考",p:"青年担当、个人价值与社会责任是六级常考主题；区分度在于论据是否具体、是否落到行动与担当。积累 aspiration、align、contribution、potential 等词，给出把个人方向对接社会需求的具体方式，结尾落到责任与行动。"}
+       ],
+       model:{
+         en:"College students are increasingly aware that their personal development can hardly be separated from broader social needs. Aligning one's aspiration with society's demands is often the key to realizing one's greatest potential.\n\nA personal goal detached from social needs tends to be narrow and limited. When we choose directions that match what society lacks, we gain more motivation, platforms and resources, and our value is realized through contribution to others. In return, society provides the stage on which individual dreams grow.\n\nInstead of pursuing only personal gain, we should integrate our efforts into the times and the community. By serving others and contributing to the country, we can fulfill our ambition and bring personal growth into line with social progress.",
+         zh:"大学生日益认识到，个人发展与社会需求密不可分；把志向对接社会需求，往往是实现最大潜力的关键。脱离社会需要的个人方向容易狭隘受限；选择契合社会需求的方向，能获得更多动力、平台与资源，个人价值在贡献他人的过程中实现，社会也为个人梦想提供舞台。与其只顾个人得失，不如把奋斗融入时代与社会；在服务他人、贡献国家的过程中实现抱负，让个人成长与社会进步同频共振。"
+       }
       }
-    ],
-    deep:[
-      {title:"六级作文 · 命题深度剖析",sub:"结合考试大纲、政策导向、时代热点与历年真题脉络",
-       pts:[
-        {h:"大纲要求",p:"六级写作要求能就较复杂话题展开有深度的论述（不少于 150 词）；考查思辨能力、论据支撑、段落层次与书面表达的准确性与得体性。"},
-        {h:"政策与育人导向",p:"命题紧扣高等教育改革、科技自立自强、国际传播能力建设与青年担当，引导考生把个人发展融入国家和社会需要；价值取向上强调责任、视野与行动。"},
-        {h:"时代热点",p:"人工智能与技术变革对学科和职业的影响、讲好中国故事与跨文化传播、个人理想对接社会需求，都是当下大学生必须面对的现实议题，题目具有很强的现实针对性。"},
-        {h:"历年真题脉络",p:"六级作文常为现象解释、观点论证、问题对策型，话题贴近大学生成长与社会发展；区分度在于观点是否清晰、论据是否具体、论证是否有层次，而非单纯语言华丽。"},
-        {h:"备考方向",p:"熟悉教育、科技、文化传播、职业规划类话题；按“观点句 + 论据 + 小结”组织段落；论据尽量具体化、贴近现实；避免口号化和模板堆砌，注意句式变化与衔接词使用。"}
-       ]}
     ]
   }
 }
@@ -549,6 +669,20 @@ cet6:{
 const state={level:"cet4",section:"translate",passage:0,essayIdx:0};
 const main=document.getElementById("main");
 
+/* ---------- 板块条 ---------- */
+function renderBar(){
+  const lv=state.level==="cet4"?"四级":"六级";
+  const sec=state.section==="translate"?"翻译训练":"作文指导";
+  const desc=state.section==="translate"
+    ?"三篇汉译英，逐句对照参考译文，可输入译文按关键词判分。"
+    :"三道作文题，含题干解读、三段式思路、范文对照与深度剖析。";
+  const pill=state.section==="translate"?"逐句 100 分制":"范文 + 深度剖析";
+  const bar=document.createElement("div");
+  bar.className="section-bar";
+  bar.innerHTML=`<span class="lbl">${lv} · ${sec}</span><span class="desc">${desc}</span><span class="pill">${pill}</span>`;
+  main.prepend(bar);
+}
+
 /* ---------- 翻译视图 ---------- */
 function renderTranslate(){
   const list=DATA[state.level].translate;
@@ -557,6 +691,7 @@ function renderTranslate(){
   list.forEach((p,i)=>{tabs+=`<button class="ptab ${i===state.passage?"active":""}" data-pi="${i}"><div class="cn">${p.cn}</div><div class="en">${p.en}</div></button>`;});
   tabs+=`</div><div id="passageWrap"></div>`;
   main.innerHTML=tabs;
+  renderBar();
   renderPassage(state.passage);
   main.querySelectorAll(".ptab").forEach(b=>{
     b.onclick=()=>{state.passage=+b.dataset.pi;renderTranslate();toast(`已切换到「${list[state.passage].cn}」`);};
@@ -603,11 +738,9 @@ function renderPassage(pi){
     </div>`;
   });
   html+=`<div class="passage-foot">${p.en}</div></div>`;
-  // 翻译板块专属剖析
-  DATA[state.level].translateDeep.forEach(a=>{
-    const pts=a.pts.map(t=>`<div class="pt"><b>${t.h}</b>　${t.p}</div>`).join("");
-    html+=`<div class="deep-card"><h2>${a.title}</h2><div class="sub">${a.sub}</div>${pts}</div>`;
-  });
+  /* 本篇专属深度剖析 */
+  const pts=p.analysis.map(t=>`<div class="pt"><b>${t.h}</b>　${t.p}</div>`).join("");
+  html+=`<div class="deep-card"><h2>命题深度剖析 · ${p.cn}</h2><div class="sub">结合考试大纲、2026 政策导向、反押题思路与历年脉络</div>${pts}</div>`;
   document.getElementById("passageWrap").innerHTML=html;
 }
 
@@ -632,10 +765,11 @@ function toggleAll(pi,open){
 function renderEssay(){
   const d=DATA[state.level].essay;
   if(state.essayIdx>=d.list.length) state.essayIdx=0;
-  let tabs=`<div class="passage-tabs essay-tabs">`;
+  let tabs=`<div class="passage-tabs">`;
   d.list.forEach((e,i)=>{tabs+=`<button class="ptab ${i===state.essayIdx?"active":""}" data-ei="${i}"><div class="cn">${e.cn}</div><div class="en">题目 ${e.no}</div></button>`;});
   tabs+=`</div><div id="essayWrap"></div>`;
   main.innerHTML=tabs;
+  renderBar();
   renderEssayCard(state.essayIdx);
   main.querySelectorAll(".ptab").forEach(b=>{
     b.onclick=()=>{state.essayIdx=+b.dataset.ei;renderEssay();toast(`已切换到「${d.list[state.essayIdx].cn}」`);};
@@ -645,6 +779,7 @@ function renderEssay(){
 function renderEssayCard(ei){
   const e=DATA[state.level].essay.list[ei];
   const solution=e.solution.map(o=>`<div class="outline-step"><div class="head">${o.head}</div><p>${o.body}</p></div>`).join("");
+  const pts=e.analysis.map(t=>`<div class="pt"><b>${t.h}</b>　${t.p}</div>`).join("");
   let html=`
   <div class="essay-card">
     <div class="essay-head">
@@ -659,14 +794,27 @@ function renderEssayCard(ei){
       <div class="block"><h4>命题规律与历年脉络</h4><div class="policy-box"><p>${e.pattern}</p></div></div>
       <div class="block"><h4>政策要求 · 大纲与热点解读</h4><div class="policy-box"><p>${e.why}</p></div></div>
       <div class="block"><h4>备考建议</h4><div class="policy-box"><p>${e.advice}</p></div></div>
+      <div class="block model-wrap">
+        <button class="btn btn-primary model-toggle" id="modelBtn-${ei}" onclick="toggleModel(${ei})">📄 查看范文（含中文译文）</button>
+        <div class="model-panel" id="modelPanel-${ei}" hidden>
+          <span class="label">参考范文 MODEL ESSAY</span>
+          <p class="en">${e.model.en.replace(/\n\n/g,"</p><p>")}</p>
+          <div class="model-actions"><button class="btn btn-gold" onclick="speakModel(${ei})">🔊 朗读范文</button></div>
+          <div class="zh">中文意思：${e.model.zh}</div>
+        </div>
+      </div>
     </div>
-  </div>`;
-  // 作文板块专属剖析
-  DATA[state.level].essay.deep.forEach(a=>{
-    const pts=a.pts.map(t=>`<div class="pt"><b>${t.h}</b>　${t.p}</div>`).join("");
-    html+=`<div class="deep-card"><h2>${a.title}</h2><div class="sub">${a.sub}</div>${pts}</div>`;
-  });
+  </div>
+  <div class="deep-card"><h2>命题深度剖析 · ${e.cn}</h2><div class="sub">结合考试大纲、2026 政策导向、反押题思路与历年脉络</div>${pts}</div>`;
   document.getElementById("essayWrap").innerHTML=html;
+}
+
+function toggleModel(ei){
+  const panel=document.getElementById(`modelPanel-${ei}`);
+  const btn=document.getElementById(`modelBtn-${ei}`);
+  panel.hidden=!panel.hidden;
+  btn.textContent=panel.hidden?"📄 查看范文（含中文译文）":"📄 收起范文";
+  toast(panel.hidden?"范文已收起":"范文已展开，含中文译文");
 }
 
 function render(){ state.section==="translate"?renderTranslate():renderEssay(); }
@@ -711,31 +859,50 @@ function judge(pi,si){
   else{ toast(`判分完成：${score} 分`,"success"); }
 }
 
-/* ==================== 语音朗读 ==================== */
+/* ==================== 语音朗读（兼容性加固） ==================== */
 let voices=[];
 function refreshVoices(){ if("speechSynthesis" in window) voices=speechSynthesis.getVoices()||[]; }
-if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
+if("speechSynthesis" in window){
+  refreshVoices();
+  speechSynthesis.onvoiceschanged=refreshVoices;
+}
 function pickVoice(){
   return voices.find(v=>/en[-_]US/i.test(v.lang))
       || voices.find(v=>/en[-_]GB/i.test(v.lang))
       || voices.find(v=>/^en/i.test(v.lang))
       || null;
 }
+function ensureResume(){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    if(speechSynthesis.paused) speechSynthesis.resume();
+  }catch(e){}
+}
 function speakQueue(items){
-  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持语音朗读，请换系统浏览器打开","error"); return; }
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持语音朗读，请用系统浏览器打开","error"); return; }
   if(!items||!items.length) return;
+  refreshVoices();
   try{ speechSynthesis.cancel(); }catch(e){}
-  let i=0;
+  ensureResume();
+  let i=0; let started=false;
   const next=()=>{
     if(i>=items.length) return;
-    const u=new SpeechSynthesisUtterance(items[i]);
+    const text=items[i];
+    const u=new SpeechSynthesisUtterance(text);
     u.lang="en-US"; u.rate=0.95; u.pitch=1; u.volume=1;
     const v=pickVoice(); if(v) u.voice=v;
     let done=false;
-    const finish=()=>{ if(done) return; done=true; i++; setTimeout(next,180); };
-    u.onstart=()=>{ if(i===0) toast("🔊 开始朗读英文","success"); };
-    u.onend=finish; u.onerror=finish;
-    try{ speechSynthesis.speak(u); }catch(e){ finish(); }
+    const finish=()=>{ if(done) return; done=true; i++; setTimeout(next,160); };
+    u.onstart=()=>{ started=true; if(i===0) toast("🔊 开始朗读英文","success"); };
+    u.onend=finish;
+    u.onerror=(e)=>{ finish(); };
+    try{
+      speechSynthesis.speak(u);
+      ensureResume();
+    }catch(e){ finish(); }
+    if(i===0 && !started){
+      setTimeout(()=>{ if(!started) toast("当前内置浏览器朗读未发声，请复制链接到系统浏览器打开","error"); },1400);
+    }
   };
   next();
 }
@@ -747,12 +914,19 @@ function speakOwn(pi,si){
   speak(t);
 }
 function speakPassage(pi){ speakQueue(DATA[state.level].translate[pi].sentences.map(s=>s.en)); }
+function speakModel(ei){
+  const e=DATA[state.level].essay.list[ei];
+  speak(e.model.en.replace(/\n+/g," "));
+}
 
 /* 低分告警音频 */
 const warnAudio=document.getElementById("warnAudio");
 function playWarn(){
-  warnAudio.currentTime=0;
-  warnAudio.play().catch(()=>toast("提示音播放失败","error"));
+  try{
+    warnAudio.currentTime=0;
+    const p=warnAudio.play();
+    if(p&&p.catch) p.catch(()=>toast("提示音播放失败","error"));
+  }catch(e){ toast("提示音播放失败","error"); }
 }
 
 /* ==================== 主题切换 ==================== */
@@ -768,16 +942,28 @@ document.querySelectorAll(".theme-menu .t").forEach(t=>{
   };
 });
 
-/* ==================== 开机动画：5 秒自动进入，可跳过 ==================== */
+/* ==================== 开机动画：倒计时 5→1，5 秒后进入，可跳过 ==================== */
 const splash=document.getElementById("splash");
+const countNum=document.getElementById("countNum");
+const countTip=document.getElementById("countTip");
 let entered=false;
 function enterMain(){
   if(entered) return; entered=true;
   splash.classList.add("hide");
-  setTimeout(()=>splash.remove(),500);
+  setTimeout(()=>{ if(splash.parentNode) splash.remove(); },500);
 }
-const splashTimer=setTimeout(enterMain,5000);
-document.getElementById("skipBtn").onclick=()=>{ clearTimeout(splashTimer); enterMain(); };
+let count=5;
+countTip.textContent=`${count} 秒后自动进入主页`;
+const countdown=setInterval(()=>{
+  count--;
+  if(count<=0){ clearInterval(countdown); enterMain(); return; }
+  countNum.textContent=count;
+  countTip.textContent=`${count} 秒后自动进入主页`;
+  countNum.style.animation="none";
+  void countNum.offsetWidth;
+  countNum.style.animation="";
+},1000);
+document.getElementById("skipBtn").onclick=()=>{ clearInterval(countdown); enterMain(); };
 
 render();
 </script>
