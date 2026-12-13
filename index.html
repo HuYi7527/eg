@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="festive-red">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026年12月 四六级备考助手</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============ 五套主题 ============ */
+[data-theme="festive-red"]{
+  --bg:#2b0d0d; --card:rgba(66,22,22,.78); --border:rgba(255,214,130,.22);
+  --ink:#fff6ec; --ink-2:#ecc9b6; --input:rgba(0,0,0,.22);
+  --accent:#f5b544; --accent-2:#ef6a5a; --gold:#f5b544; --danger:#ff9b8a;
+  --blob1:rgba(239,68,68,.26); --blob2:rgba(245,181,68,.20); --blob3:rgba(190,30,30,.22);
+  --shadow:0 16px 40px rgba(0,0,0,.45);
+}
+[data-theme="dark-tech"]{
+  --bg:#070b14; --card:rgba(20,29,43,.72); --border:rgba(255,255,255,.11);
+  --ink:#eef3f8; --ink-2:#98a6b8; --input:rgba(255,255,255,.06);
+  --accent:#2dd4bf; --accent-2:#a78bfa; --gold:#f5b544; --danger:#f87171;
+  --blob1:rgba(45,212,191,.20); --blob2:rgba(167,139,250,.18); --blob3:rgba(59,130,246,.16);
+  --shadow:0 16px 40px rgba(0,0,0,.5);
+}
+[data-theme="warm-light"]{
+  --bg:#fbf5ea; --card:rgba(255,255,255,.88); --border:#ecdfc6;
+  --ink:#2b2620; --ink-2:#6b6152; --input:#fff;
+  --accent:#e08a3c; --accent-2:#1f7a70; --gold:#d99a2b; --danger:#c0392b;
+  --blob1:rgba(224,138,60,.16); --blob2:rgba(31,122,112,.13); --blob3:rgba(217,154,43,.15);
+  --shadow:0 12px 32px rgba(120,85,35,.16);
+}
+[data-theme="neon-purple"]{
+  --bg:#0d0718; --card:rgba(32,21,50,.72); --border:rgba(196,141,255,.18);
+  --ink:#f3edff; --ink-2:#a99bc4; --input:rgba(255,255,255,.06);
+  --accent:#c084fc; --accent-2:#22d3ee; --gold:#fbbf24; --danger:#fb7185;
+  --blob1:rgba(192,132,252,.20); --blob2:rgba(34,211,238,.15); --blob3:rgba(236,72,153,.13);
+  --shadow:0 16px 40px rgba(0,0,0,.5);
+}
+[data-theme="ocean-blue"]{
+  --bg:#061a2b; --card:rgba(14,42,64,.74); --border:rgba(125,211,252,.18);
+  --ink:#eaf6ff; --ink-2:#8fb6cf; --input:rgba(0,0,0,.24);
+  --accent:#22d3ee; --accent-2:#38bdf8; --gold:#fbbf24; --danger:#fb7185;
+  --blob1:rgba(34,211,238,.18); --blob2:rgba(56,189,248,.16); --blob3:rgba(14,116,144,.2);
+  --shadow:0 16px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; min-height:100vh;
+  transition:background .35s,color .35s; padding-bottom:96px;
+}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;}
+.aurora i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.9;animation:drift 20s ease-in-out infinite alternate;}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-10vh;background:var(--blob1);}
+.aurora i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:20vh;background:var(--blob2);animation-delay:-6s;}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:20vw;bottom:-16vh;background:var(--blob3);animation-delay:-12s;}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(6vw,4vh) scale(1.12);}
+  100%{transform:translate(-4vw,8vh) scale(.95);}
+}
+.wrap{max-width:840px;margin:0 auto;padding:0 16px;}
+button{font-family:inherit;cursor:pointer;}
+
+/* ============ 顶部导航 ============ */
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:840px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;letter-spacing:.5px;white-space:nowrap;}
+.brand em{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;}
+.seg{display:flex;background:var(--input);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;}
+.seg button{border:none;background:transparent;color:var(--ink-2);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;transition:.25s;}
+.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent);}
+.tabs{display:flex;gap:6px;}
+.tab{border:1px solid var(--border);background:var(--input);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--ink-2);transition:.2s;}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.icon-btn:active{transform:scale(.92);}
+
+.theme-pop{position:relative;}
+.theme-menu{position:absolute;right:0;top:46px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px;box-shadow:var(--shadow);display:none;min-width:190px;z-index:60;backdrop-filter:blur(14px);}
+.theme-menu.show{display:block;animation:fade .2s ease;}
+.theme-menu .t{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;color:var(--ink);}
+.theme-menu .t:hover{background:var(--input);}
+.swatch{width:22px;height:22px;border-radius:7px;border:1px solid var(--border);}
+.sw-1{background:linear-gradient(135deg,#2b0d0d,#ef4444,#f5b544);}
+.sw-2{background:linear-gradient(135deg,#070b14,#2dd4bf,#a78bfa);}
+.sw-3{background:linear-gradient(135deg,#fbf5ea,#e08a3c,#1f7a70);}
+.sw-4{background:linear-gradient(135deg,#0d0718,#c084fc,#22d3ee);}
+.sw-5{background:linear-gradient(135deg,#061a2b,#22d3ee,#38bdf8);}
+
+/* ============ Hero ============ */
+.hero{padding:34px 4px 18px;text-align:center;}
+.hero .tag{display:inline-block;background:var(--input);border:1px solid var(--border);color:var(--accent);font-size:12px;letter-spacing:3px;padding:6px 18px;border-radius:999px;margin-bottom:18px;}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;line-height:1.45;}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;}
+@keyframes shine{to{background-position:200% center;}}
+.hero p{margin-top:12px;color:var(--ink-2);font-size:14px;}
+.hero .meta{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.hero .meta div{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 16px;font-size:13px;backdrop-filter:blur(10px);}
+.hero .meta b{color:var(--accent);}
+
+/* ============ 卡片 ============ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px;backdrop-filter:blur(12px);animation:fade .35s ease;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 20px 48px rgba(0,0,0,.28),0 0 24px color-mix(in srgb,var(--accent) 18%,transparent);}
+.card h2{font-family:"Noto Serif SC",serif;font-size:21px;margin-bottom:6px;}
+.card .sub{color:var(--ink-2);font-size:13px;margin-bottom:16px;}
+
+/* ============ 模块按钮（翻译 / 作文通用） ============ */
+.passage-tabs{display:flex;gap:8px;margin:22px 0 14px;overflow-x:auto;padding-bottom:4px;}
+.ptab{flex:1;min-width:108px;border:1px solid var(--border);background:var(--card);border-radius:18px;padding:13px 8px;text-align:center;cursor:pointer;transition:.25s;backdrop-filter:blur(10px);}
+.ptab .cn{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;color:var(--ink);}
+.ptab .en{font-size:11px;color:var(--ink-2);margin-top:2px;}
+.ptab.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 6px 22px color-mix(in srgb,var(--accent) 30%,transparent);animation:tabGlow 2.4s ease-in-out infinite;}
+.ptab.active .cn{color:var(--accent);}
+@keyframes tabGlow{0%,100%{box-shadow:0 0 0 1px var(--accent),0 6px 18px color-mix(in srgb,var(--accent) 22%,transparent);}50%{box-shadow:0 0 0 1px var(--accent),0 6px 28px color-mix(in srgb,var(--accent) 42%,transparent);}}
+.passage-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+.passage-chip{font-family:"Noto Serif SC",serif;font-weight:900;font-size:18px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:14px;padding:8px 14px;letter-spacing:1px;}
+.passage-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--ink-2);letter-spacing:.5px;}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;}
+.btn{border:1px solid var(--border);border-radius:12px;padding:9px 14px;font-size:13px;cursor:pointer;background:var(--input);color:var(--ink);transition:.2s;position:relative;overflow:hidden;}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);transition:left .5s ease;}
+.btn:active{transform:scale(.95);}
+.btn:active::after{left:120%;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+.btn-gold{background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);}
+.btn-ghost{background:transparent;}
+
+.sent{border-top:1px dashed var(--border);padding:16px 0;animation:fadeUp .4s ease both;}
+.sent:first-of-type{border-top:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.sent-head{display:flex;gap:10px;align-items:flex-start;}
+.sent-head .idx{flex:none;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.sent-head .zh{flex:1;font-size:15px;}
+
+/* 翻牌卡片 */
+.ref-card{margin:10px 0 12px 34px;}
+.ref-cover{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--border);background:var(--input);border-radius:14px;padding:12px 14px;color:var(--ink-2);font-size:13.5px;transition:.2s;}
+.ref-cover .chev{transition:.25s;color:var(--accent);}
+.ref-card.flipped .ref-cover .chev{transform:rotate(90deg);}
+.ref-panel{margin-top:10px;background:var(--input);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:13px 14px;animation:flipIn .35s ease;}
+@keyframes flipIn{from{opacity:0;transform:rotateX(-25deg) translateY(-6px);}to{opacity:1;transform:none;}}
+.ref-label{font-size:11px;color:var(--gold);letter-spacing:2px;display:block;margin-bottom:4px;}
+.ref-panel .en{font-size:14.5px;}
+.ref-actions{margin-top:8px;display:flex;gap:8px;}
+
+.ans{margin-left:34px;}
+.ans textarea{width:100%;min-height:76px;border:1px solid var(--border);border-radius:14px;padding:11px 13px;font-size:14px;font-family:inherit;resize:vertical;background:var(--input);color:var(--ink);line-height:1.7;}
+.ans textarea:focus{outline:none;border-color:var(--accent);}
+.ans-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;}
+.score-badge{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;}
+.score-badge.lv{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger);}
+.score-badge.mid{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);}
+.score-badge.hi{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);}
+.kw-feedback{margin-top:10px;font-size:12.5px;}
+.kw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.kw-tags span{font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--input);border:1px solid var(--border);}
+.kw-tags span.hit{color:var(--accent);border-color:var(--accent);}
+.kw-tags span.miss{color:var(--danger);border-color:var(--danger);}
+
+/* ============ 作文卡片 ============ */
+.essay-card{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px;backdrop-filter:blur(12px);animation:fade .35s ease;}
+.essay-head{padding:22px 22px 16px;border-bottom:1px solid var(--border);}
+.essay-head .no{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:12px;border-radius:8px;padding:2px 10px;margin-bottom:10px;}
+.essay-head h3{font-family:"Noto Serif SC",serif;font-size:21px;}
+.essay-head .en-line{font-style:italic;color:var(--ink-2);font-size:13.5px;margin-top:8px;}
+.essay-head .zh-line{color:var(--ink);font-size:13.5px;margin-top:8px;background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px;padding:9px 12px;}
+.essay-head .theme{display:inline-block;margin-top:12px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-size:12px;border-radius:99px;padding:4px 12px;}
+.essay-body{padding:20px 22px;}
+.block{margin-bottom:18px;}
+.block:last-child{margin-bottom:0;}
+.block h4{font-size:15px;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.block h4::before{content:"";width:6px;height:16px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));}
+.outline-step{background:var(--input);border-radius:14px;padding:13px 15px;margin-bottom:10px;}
+.outline-step .head{font-weight:700;font-size:14px;margin-bottom:4px;}
+.outline-step p{font-size:13.5px;color:var(--ink-2);}
+.policy-box{background:var(--input);border-radius:14px;padding:15px;}
+.policy-box p{font-size:13.5px;margin-bottom:10px;}
+.policy-box p:last-child{margin-bottom:0;}
+.policy-box b{color:var(--gold);}
+
+.deep-card{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),color-mix(in srgb,var(--accent-2) 10%,var(--card)));border:1px solid var(--border);border-radius:22px;padding:24px;margin:22px 0 18px;box-shadow:var(--shadow);}
+.deep-card h2{font-size:20px;margin-bottom:6px;}
+.deep-card .sub{color:var(--ink-2);font-size:13px;margin-bottom:14px;}
+.deep-card .pt{font-size:13.5px;margin-bottom:12px;}
+.deep-card .pt b{color:var(--accent);}
+
+/* ============ Toast ============ */
+#toastBox{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:90vw;pointer-events:none;}
+.toast{background:var(--card);border:1px solid var(--border);color:var(--ink);border-radius:14px;padding:11px 18px;font-size:13.5px;box-shadow:var(--shadow);backdrop-filter:blur(14px);animation:toastIn .25s ease;display:flex;gap:8px;align-items:center;}
+.toast.error{border-color:var(--danger);color:var(--danger);}
+.toast.success{border-color:var(--accent);color:var(--accent);}
+.toast.out{animation:toastOut .25s ease forwards;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px);}}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ============ 开机动画 ============ */
+#splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .5s ease,transform .5s ease;}
+#splash.hide{opacity:0;transform:scale(1.06);pointer-events:none;}
+.splash-inner{text-align:center;padding:0 24px;max-width:560px;}
+.splash-badge{display:inline-block;background:var(--input);border:1px solid var(--border);color:var(--accent);letter-spacing:4px;font-size:12px;padding:6px 16px;border-radius:999px;margin-bottom:26px;animation:fadeUp .7s ease both;}
+.splash-inner h1{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:900;line-height:1.5;animation:fadeUp .8s .1s ease both;}
+.splash-inner h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;}
+.splash-inner p{margin-top:16px;color:var(--ink-2);font-size:14px;animation:fadeUp .8s .2s ease both;}
+.splash-bar{width:200px;height:4px;border-radius:99px;background:var(--input);margin:26px auto 0;overflow:hidden;}
+.splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));animation:bar 1.4s ease-in-out infinite;}
+@keyframes bar{0%{transform:translateX(-100%);}100%{transform:translateX(500%);}}
+#skipBtn{margin-top:26px;background:transparent;border:1px solid var(--border);color:var(--ink-2);border-radius:999px;padding:10px 22px;font-size:13px;animation:fadeUp .8s .3s ease both;}
+#skipBtn:active{transform:scale(.95);}
+
+/* ============ 固定版权栏 ============ */
+footer{position:fixed;bottom:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 16px;text-align:center;}
+footer .copyright{font-family:"Noto Serif SC",serif;font-size:14px;color:var(--ink);letter-spacing:1px;margin-bottom:3px;}
+footer .sub{font-size:11.5px;color:var(--ink-2);}
+
+@media (max-width:560px){
+  .hero h1{font-size:23px;}
+  .nav-inner{gap:8px;}
+  .tabs{order:3;width:100%;justify-content:center;}
+  .ans{margin-left:0;}
+  .ref-card{margin-left:0;}
+  .splash-inner h1{font-size:25px;}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">四六级备考 · <em>2026.12</em></div>
+    <div class="seg" id="levelSeg">
+      <button data-level="cet4" class="active">四级</button>
+      <button data-level="cet6">六级</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-section="translate">翻译训练</button>
+      <button class="tab" data-section="essay">作文指导</button>
+    </div>
+    <div class="nav-right">
+      <div class="theme-pop">
+        <button class="icon-btn" id="themeBtn" title="切换主题（共 5 套）">🎨</button>
+        <div class="theme-menu" id="themeMenu">
+          <div class="t" data-theme="festive-red"><span class="swatch sw-1"></span>喜庆红金（默认）</div>
+          <div class="t" data-theme="dark-tech"><span class="swatch sw-2"></span>暗夜流光</div>
+          <div class="t" data-theme="warm-light"><span class="swatch sw-3"></span>晨曦暖白</div>
+          <div class="t" data-theme="neon-purple"><span class="swatch sw-4"></span>星夜紫境</div>
+          <div class="t" data-theme="ocean-blue"><span class="swatch sw-5"></span>碧海青蓝</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="tag">CET-4 / CET-6 备考助手</span>
+    <h1>2026年12月 <span>翻译 · 作文</span> 专项训练</h1>
+    <p>逐句朗读 · 自测打分 · 翻牌揭晓 · 题干解答 · 命题深度剖析</p>
+    <div class="meta">
+      <div>翻译 <b>6 篇</b> · 逐句 100 分制</div>
+      <div>作文 <b>6 题</b> · 思路 + 政策解读</div>
+      <div>低分告警 <b>自动播报</b></div>
+    </div>
+  </section>
+  <div id="main"></div>
+</div>
+
+<footer>
+  <div class="copyright">网站开发者：胡毅　版权所有，侵权必究</div>
+  <div class="sub">2026年12月 CET-4 / CET-6 备考助手 · 译文与评分仅供参考，以正式阅卷标准为准</div>
+</footer>
+
+<div id="toastBox"></div>
+<audio id="warnAudio" src="回家吧好不好.mp3" preload="auto"></audio>
+
+<!-- 开机动画 -->
+<div id="splash">
+  <div class="splash-inner">
+    <span class="splash-badge">CET-4 / CET-6</span>
+    <h1>2026年12月<br><span>英语四六级真题回顾</span></h1>
+    <p>翻译 · 作文 · 逐句朗读 · 自测打分 · 命题剖析</p>
+    <div class="splash-bar"><i></i></div>
+    <button id="skipBtn">直接进入 →</button>
+  </div>
+</div>
+
+<script>
+/* ==================== Toast ==================== */
+function toast(msg, type="info"){
+  const box=document.getElementById("toastBox");
+  const el=document.createElement("div");
+  el.className="toast "+type; el.textContent=msg; box.appendChild(el);
+  setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),250);},2200);
+}
+
+/* ==================== 数据 ==================== */
+const DATA = {
+cet4:{
+  translate:[
+    {cn:"算盘",en:"The Abacus",sentences:[
+      {zh:"算盘（abacus）起源于中国，是世界上最古老的手动计算工具。",
+       en:"The abacus, which originated in China, is the oldest manual calculating tool in the world.",
+       kw:["abacus","originated","china","oldest","manual","calculating tool"]},
+      {zh:"它通常为木质框架，框内有多列算珠（beads），通过移动算珠完成运算。",
+       en:"It usually has a wooden frame with several rows of beads inside, and calculations are completed by moving the beads.",
+       kw:["wooden frame","beads","moving","calculations"]},
+      {zh:"算盘操作简便，规则易学，计算速度快，曾在世界多个国家广为使用。",
+       en:"The abacus is easy to operate, its rules are simple to learn, and it calculates quickly. It was once widely used in many countries around the world.",
+       kw:["easy to operate","rules","widely used","many countries"]},
+      {zh:"如今，虽然电子计算器已普及，但算盘作为一种启发智力的工具，仍具有价值，可提升儿童的手脑协调和数学思维能力。",
+       en:"Today, although electronic calculators have become popular, the abacus, as a tool to develop intelligence, still has value. It can improve children's hand-brain coordination and mathematical thinking ability.",
+       kw:["electronic calculator","popular","intelligence","coordination","mathematical thinking"]},
+      {zh:"有些地区已将其纳入小学课程。",
+       en:"Some regions have included it in primary school curricula.",
+       kw:["primary school","curriculum","include"]}
+    ]},
+    {cn:"一方有难",en:"Mutual Aid in Disasters",sentences:[
+      {zh:"“一方有难、八方支援”是中华民族的传统美德。",
+       en:"“When one side is in trouble, help comes from all sides” is a traditional virtue of the Chinese nation.",
+       kw:["trouble","help comes from all sides","traditional virtue","chinese nation"]},
+      {zh:"古代遭遇灾难时，邻里间互相救济，齐心协力共渡难关。",
+       en:"In ancient times, when disasters struck, neighbors helped and rescued one another and worked together to get through difficulties.",
+       kw:["ancient times","disaster","neighbors","work together","difficulties"]},
+      {zh:"如今，这一美德得到广泛传承。",
+       en:"Today, this virtue has been widely passed down.",
+       kw:["virtue","passed down"]},
+      {zh:"每当地震、洪水等自然灾害来袭，政府将救援物资迅速运往灾区，组织人员展开救援。",
+       en:"Whenever natural disasters such as earthquakes or floods hit, the government quickly sends relief supplies to the disaster areas and organizes personnel to carry out rescue work.",
+       kw:["earthquake","flood","natural disaster","relief supplies","disaster area","rescue"]},
+      {zh:"同时，素不相识的人们也会纷纷伸出援手，捐款捐物，帮助受灾群众走出困境。",
+       en:"Meanwhile, total strangers also reach out their hands one after another, donating money and goods to help affected people out of their plight.",
+       kw:["strangers","donating money","plight","help"]},
+      {zh:"这些都充分体现了中华民族团结一心战胜困难的精神。",
+       en:"All these fully demonstrate the spirit of the Chinese nation uniting as one to overcome difficulties.",
+       kw:["demonstrate","unite","overcome difficulties","spirit"]}
+    ]},
+    {cn:"月老",en:"The Matchmaker God Yuelao",sentences:[
+      {zh:"在中国，月老（Yuelao）的传说源远流长，深受人们喜爱。",
+       en:"In China, the legend of Yuelao has a long history and is deeply loved by people.",
+       kw:["legend","yuelao","long history","loved"]},
+      {zh:"月老通常被描绘成一位慈祥的白发老人。",
+       en:"Yuelao is usually described as a kind white-haired old man.",
+       kw:["described","kind","white-haired"]},
+      {zh:"他手中的红线将两个相爱的人紧紧相连，无论相隔多远都能结为夫妻。",
+       en:"The red thread in his hand tightly binds two people in love, who can become a couple no matter how far apart they are.",
+       kw:["red thread","in love","couple","far apart"]},
+      {zh:"有些地方还建了月老庙，人们在此祈求美好姻缘。",
+       en:"In some places, temples of Yuelao have been built, where people pray for a happy marriage.",
+       kw:["temple","pray","happy marriage"]},
+      {zh:"中国传统婚礼常有新郎新娘共牵红绸带的仪式，象征月老牵红线，寓意婚姻美满。",
+       en:"Traditional Chinese weddings often feature a ceremony in which the bride and groom hold a red silk ribbon together, symbolizing that Yuelao ties the red thread and representing a happy marriage.",
+       kw:["traditional chinese wedding","bride","groom","red silk ribbon","symbolize","marriage"]},
+      {zh:"月老的传说承载着人们对美好爱情的向往和追求。",
+       en:"The legend of Yuelao carries people's longing for and pursuit of true love.",
+       kw:["longing","pursuit","love"]}
+    ]}
+  ],
+  translateDeep:[
+    {title:"四级翻译 · 命题深度剖析",sub:"结合考试大纲、育人导向、时代热点与历年真题脉络",
+     pts:[
+      {h:"大纲要求",p:"四级翻译为汉译英段落，题材涉及中国文化、历史、社会发展与日常生活；要求译文准确通顺、基本传递原意，重点考查词汇运用、句法结构、语篇连贯以及文化负载词的处理能力。"},
+      {h:"政策与育人导向",p:"翻译命题落实立德树人，推动中华优秀传统文化对外传播；本批三篇分别对应器物文化（算盘）、传统美德（一方有难、八方支援）、民间传说（月老），引导考生用英语讲中国故事、传递中国价值。"},
+      {h:"时代热点",p:"题目紧扣文化自信、传统美德传承与民俗文化当代表达：传统文化工具如何被重新认识、互助精神如何在当代延续、民间婚俗传说如何承载人们对美好生活的向往。"},
+      {h:"历年真题脉络",p:"近年四级翻译高频围绕中国传统文化（节日、饮食、建筑、技艺、节气、传说）与社会美德（互助、诚信、孝道等）选材，句式以短句并列、简单复合句为主，词汇难度适中，偶有专有名词需要音译或意译结合。"},
+      {h:"备考方向",p:"按主题积累传统文化与美德类词汇；练习“先拆中文长句、再逐句组英文”；重点核对时态、主谓一致、被动语态与固定搭配；遇到文化词先保证意思清楚，再追求表达地道。"}
+     ]}
+  ],
+  essay:{
+    list:[
+      {no:"1",cn:"三人行，必有我师",
+       en:"When three people walk together, there is always someone I can learn from.",
+       zh:"几个人同行，其中必定有可以做我老师的人。",
+       theme:"虚心求教 · 博采众长",
+       solution:[
+         {head:"破题释义",body:"先点明谚语出自《论语》，意为每个人身上都有值得学习的长处，为人应保持谦逊、善于发现他人优点。"},
+         {head:"举例论证",body:"结合校园生活举例：同学可能擅长逻辑、写作或沟通，老师与身边人各有经验；向不同的人学习，能弥补自身不足、拓宽视野。"},
+         {head:"总结升华",body:"重申观点：唯有放下骄傲、虚心求教，才能不断进步；在团队与社会中保持开放学习的心态。"}
+       ],
+       pattern:"学习态度类谚语，按“他人长处 → 自身不足 → 持续学习”展开；历年四级多次出现俗语、名言英译的观点论证题。",
+       why:"大纲要求考生就一般话题阐明观点并给出论据；育人导向倡导谦逊好学、终身成长，呼应建设学习型社会的时代要求；题目把传统智慧与当代青年的学习态度结合起来考查。",
+       advice:"准备 2–3 个校园或身边人物的例子；先解释谚语内涵再展开论证，避免通篇只做字面翻译；注意主谓一致与连接词使用。"
+      },
+      {no:"2",cn:"三百六十行，行行出状元",
+       en:"Among 360 trades, every trade has its own master.",
+       zh:"无论从事什么行业，都能做出成绩、成为其中的行家能手。",
+       theme:"职业平等 · 爱岗敬业",
+       solution:[
+         {head:"破题释义",body:"说明谚语含义：每个行业只要深耕细作、认真钻研，都能诞生佼佼者，职业没有高低贵贱之分。"},
+         {head:"举例论证",body:"可举大国工匠、技术能手、服务岗位标兵等例子：普通人凭借专注与坚持赢得尊重，岗位价值由贡献决定。"},
+         {head:"总结升华",body:"联系大学生择业：不必盲从热门方向，应结合兴趣与能力，脚踏实地、精益求精。"}
+       ],
+       pattern:"职业观类谚语，按“释义 → 岗位事例 → 择业态度”展开；近年真题关注劳动观、职业选择与个人价值实现。",
+       why:"呼应劳动教育、职业平等与工匠精神的政策导向；引导青年树立正确择业观，不唯学历、不挑岗位，倡导爱岗敬业；与当代多元化就业、技能人才受尊重的社会热点相契合。",
+       advice:"积累 trade, master, craftsmanship, dedication 等表达；例子要具体可感，避免空喊口号；结尾落到个人择业态度。"
+      },
+      {no:"3",cn:"三个臭皮匠，顶个诸葛亮",
+       en:"Three cobblers with their wits combined equal Zhuge Liang.",
+       zh:"普通人的智慧汇集起来，也能胜过最聪明的人。",
+       theme:"团结协作 · 集体智慧",
+       solution:[
+         {head:"破题释义",body:"点明含义：集体协作与集思广益的力量可以超越个人才智。"},
+         {head:"举例论证",body:"小组课题、团队项目中，成员分工讨论、互补长短，难题更容易解决；现代工作中的跨团队协作同样离不开集体智慧。"},
+         {head:"总结升华",body:"个人能力有限，学会倾听、合作与分享，才能凝聚力量、达成更大目标。"}
+       ],
+       pattern:"团队合作类谚语，按“释义 → 团队事例 → 合作价值”展开；校园话题与团队协作是四级作文高频素材。",
+       why:"考查合作与团队主题，呼应集体主义教育与团队精神培养；现代社会复杂任务越来越依赖协作完成，题目以中国俗语体现“用英语讲中国文化”的命题方向。",
+       advice:"积累 cooperation, teamwork, combined wisdom, complement 等词；例子可来自小组作业或社会实践；结尾强调合作对个人与团队的双重价值。"
+      }
+    ],
+    deep:[
+      {title:"四级作文 · 命题深度剖析",sub:"结合考试大纲、育人导向、时代热点与历年真题脉络",
+       pts:[
+        {h:"大纲要求",p:"四级写作要求能就一般话题写出结构完整、语意清楚、文字通顺的短文（不少于 120 词）；考查观点阐述、举例论证、语篇组织与语言准确性。"},
+        {h:"政策与育人导向",p:"作文命题坚持立德树人，弘扬传统智慧与正确价值观：谦逊好学、敬业平等、团结协作，都是青年成长中需要确立的品质；题目把传统谚语作为载体，兼顾语言考查与价值引导。"},
+        {h:"时代热点",p:"话题对应终身学习与学习型社会、多元就业与技能成才、团队协作与集体智慧，均与大学生当下的学习、择业和校园生活直接相关。"},
+        {h:"历年真题脉络",p:"四级作文以校园与个人成长话题为主，近年多次出现汉语谚语 / 俗语英译的观点论证题：要求先解释寓意，再举例支撑，最后总结升华；结构相对固定，区分度主要在论据质量与语言表达。"},
+        {h:"备考方向",p:"积累常见谚语的标准译法；熟练掌握“释义—例证—升华”三段式框架；准备校园、社会、个人成长三类通用素材；平时多练段落衔接，避免模板堆砌和语法错误。"}
+       ]}
+    ]
+  }
+},
+cet6:{
+  translate:[
+    {cn:"国潮",en:"Guochao Trend",sentences:[
+      {zh:"近年来，国潮（Guochao）成为中国消费市场的一大亮点，深受年轻一代的推崇和喜爱。",
+       en:"In recent years, Guochao has become a highlight of China's consumer market, highly praised and loved by the younger generation.",
+       kw:["guochao","consumer market","highlight","younger generation","praised","loved"]},
+      {zh:"国潮是将中国传统文化元素融入现代产品设计的国货风尚。",
+       en:"Guochao is a domestic fashion trend that integrates traditional Chinese cultural elements into modern product design.",
+       kw:["traditional chinese cultural elements","integrate","modern product design","domestic fashion"]},
+      {zh:"国潮品牌在服装、音乐、文创、食品等多个领域不断涌现。",
+       en:"Guochao brands keep emerging in many fields such as clothing, music, cultural creativity and food.",
+       kw:["brands","emerging","clothing","music","cultural creativity","food"]},
+      {zh:"国潮的流行源于当代年轻人对中国优秀传统文化的深刻理解和广泛认同，也得益于中国产品质量的提升。",
+       en:"The popularity of Guochao stems from young people's deep understanding and broad recognition of fine traditional Chinese culture, and also benefits from the improvement of Chinese product quality.",
+       kw:["popularity","stems from","understanding","recognition","traditional culture","benefits from","product quality"]},
+      {zh:"与此同时，借助短视频和社交媒体，国潮正走向海外，让世界感受中国产品设计的独特魅力，推动中华文化的国际传播。",
+       en:"Meanwhile, with the help of short videos and social media, Guochao is going global, letting the world feel the unique charm of Chinese product design and promoting the international communication of Chinese culture.",
+       kw:["meanwhile","short video","social media","going global","unique charm","product design","international communication","chinese culture"]}
+    ]},
+    {cn:"旅游强国",en:"Building a Strong Tourism Nation",sentences:[
+      {zh:"2025年中国政府颁布了旅游强国建设规划，绘就了未来五年旅游业发展的清晰路线图。",
+       en:"In 2025, the Chinese government issued a plan for building a strong tourism country, drawing a clear roadmap for the tourism industry's development over the next five years.",
+       kw:["2025","government","issued","tourism plan","roadmap","next five years"]},
+      {zh:"规划坚持惠民原则，让人们有更多机会享受旅游发展成果。",
+       en:"The plan adheres to the principle of benefiting the people, giving people more chances to enjoy the fruits of tourism development.",
+       kw:["principle","benefiting the people","enjoy","fruits","tourism development"]},
+      {zh:"规划还强调推进新技术应用，将绿色发展理念融入旅游开发和运营全过程。",
+       en:"It also stresses promoting the application of new technologies and integrating the concept of green development into the whole process of tourism development and operation.",
+       kw:["new technology","green development","integrate","tourism development","operation"]},
+      {zh:"政府还将持续优化免签（visa-free）政策，积极开辟新的国际航线，以吸引更多海外旅客。",
+       en:"The government will continue to optimize visa-free policies and actively open up new international routes to attract more overseas tourists.",
+       kw:["optimize","visa-free","international routes","attract","overseas tourists"]},
+      {zh:"规划的实施不仅能满足广大民众对美好生活的向往，促进国家的经济发展，同时也向世界展示多姿多彩的中华文化。",
+       en:"The implementation of the plan will not only satisfy people's longing for a better life and promote national economic development, but also show the world the colorful Chinese culture.",
+       kw:["implementation","better life","economic development","colorful","chinese culture","world"]}
+    ]},
+    {cn:"脱贫攻坚战",en:"The Fight Against Poverty",sentences:[
+      {zh:"2012年，中国开启了规模空前的脱贫攻坚战。",
+       en:"In 2012, China launched an unprecedented campaign against poverty.",
+       kw:["2012","launched","unprecedented","campaign","poverty"]},
+      {zh:"至此，中国政府大力推进贫困地区的基础设施建设，显著改善了这些地区的生产生活条件。",
+       en:"Since then, the Chinese government has vigorously promoted infrastructure construction in poor areas, significantly improving their living and production conditions.",
+       kw:["government","infrastructure","poor areas","improving","production and living conditions"]},
+      {zh:"与此同时，工作队进驻贫困村，摸清每家每户的贫困根源，实施精准帮扶。",
+       en:"Meanwhile, work teams were stationed in poor villages to identify the root causes of poverty in each household and provide targeted assistance.",
+       kw:["meanwhile","work teams","poor villages","root causes","targeted assistance"]},
+      {zh:"通过提供免费技能培训，帮助村民掌握致富本领。",
+       en:"By providing free skills training, they helped villagers master the skills needed to become rich.",
+       kw:["free","skills training","villagers","master","become rich"]},
+      {zh:"各地还因地制宜发展特色产业，不断拓宽村民稳定增收的渠道。",
+       en:"Localities also developed characteristic industries according to local conditions, constantly broadening channels for villagers to increase their income steadily.",
+       kw:["characteristic industries","local conditions","broaden channels","increase income","villagers"]},
+      {zh:"通过一系列有力措施，中国到2020年底完成了消除绝对贫困的艰巨任务，为世界减贫事业贡献了中国智慧。",
+       en:"Through a series of effective measures, China completed the arduous task of eliminating absolute poverty by the end of 2020, contributing Chinese wisdom to the global cause of poverty reduction.",
+       kw:["measures","eliminated absolute poverty","end of 2020","contribute","chinese wisdom","poverty reduction","world"]}
+    ]}
+  ],
+  translateDeep:[
+    {title:"六级翻译 · 命题深度剖析",sub:"结合考试大纲、国家战略、时代热点与历年真题脉络",
+     pts:[
+      {h:"大纲要求",p:"六级翻译题材更宏观，涉及国家发展、社会经济、科技文化、生态民生；要求较高的书面表达、逻辑衔接与抽象概念转换能力，译文需正式、连贯、用词准确。"},
+      {h:"政策与国家导向",p:"翻译命题服务于展现国家发展成就与国际形象，呼应文化自信、高质量发展、对外开放、乡村振兴、共同富裕等战略话语；本批三篇覆盖文化消费、文旅规划与减贫成就，都是国家叙事的典型侧面。"},
+      {h:"时代热点",p:"国潮对应文化认同与消费升级；旅游强国规划对应文旅融合、绿色发展、免签开放与入境旅游；脱贫攻坚战对应减贫成果巩固与中国经验对外分享，均为近年高关注度议题。"},
+      {h:"历年真题脉络",p:"六级翻译常考经济发展、社会变迁、历史文化、生态环境、民生工程等正式题材；长句多、无主句多、政策术语多，常出现年份、数据与举措表述，对逻辑分层和正式词汇要求更高。"},
+      {h:"备考方向",p:"跟踪经济、科技、文化、生态、民生等发展热点；积累正式书面词汇；重点练习无主句与被动语态处理、因果转折等逻辑连接词；熟悉年份、数据与政策术语的规范表达。"}
+     ]}
+  ],
+  essay:{
+    list:[
+      {no:"1",cn:"学科建设须跟上快速演进的技术",
+       en:"Nowadays, college students' academic disciplines are facing the challenge of keeping pace with rapidly evolving technology.",
+       zh:"如今，大学生所学学科正面临跟上快速发展技术步伐的挑战。",
+       theme:"教育与技术变革",
+       solution:[
+         {head:"描述现象",body:"指出技术更新日新月异，高校学科与课程体系都面临压力，知识更新速度加快。"},
+         {head:"分析原因",body:"学科交叉、人工智能与数字化转型要求教学内容、学习方式同步调整；学生也需具备主动学习与适应能力。"},
+         {head:"提出对策",body:"学校更新课程设置，学生主动拥抱新技术、树立终身学习观念，方能在变革中立足。"}
+       ],
+       pattern:"现象 + 问题 + 对策型议论文，先描述挑战，再分析成因，最后给出个人与学校层面的建议；六级常考教育与科技类话题。",
+       why:"呼应新文科、新工科建设与科技自立自强的政策背景；人工智能、数字化转型是当下最突出的时代热点，题目引导考生思考技术变革对高等教育和个人成长的影响，思辨要求高于四级。",
+       advice:"积累 technology, discipline, curriculum, adapt, lifelong learning 等词；举例可结合 AI、数字化转型；对策部分分学校与个人两个层面写，层次更清楚。"
+      },
+      {no:"2",cn:"以高水平英语向世界展示真实全面的中国",
+       en:"It's generally acknowledged that with a high proficiency of English, college students are better able to present a true and full picture of China to the world.",
+       zh:"人们普遍认为，具备高水平英语能力的大学生，能更好地向世界展现一个真实、完整的中国。",
+       theme:"英语能力 · 讲好中国故事",
+       solution:[
+         {head:"引述观点",body:"承认英语能力是跨文化沟通的桥梁，语言水平直接影响对外表达的准确性与说服力。"},
+         {head:"展开分析",body:"既要了解中国文化与现实，又能用地道外语讲出来；跨文化交流中，语言能力帮助消除误解、展现完整形象。"},
+         {head:"总结升华",body:"大学生应同时提升语言素养与文化积淀，在对外交流中传播真实、立体的中国。"}
+       ],
+       pattern:"观点阐释型议论文，按“承认观点 → 分析桥梁作用 → 结论与行动”展开；文化传播类话题在六级中反复出现。",
+       why:"呼应国际传播能力建设与文化自信，是“用外语讲好中国故事”的经典命题；国家提升中华文化影响力、推动文明交流互鉴的战略，落实到青年身上就是外语能力与文化素养的双重要求。",
+       advice:"积累 proficiency, communication, cultural exchange, image 等词；例子可结合留学生交流、对外志愿活动或海外传播实践；注意区分“语言工具”与“文化内容”两个层面。"
+      },
+      {no:"3",cn:"个人志向与社会需求结合，方能实现最大潜力",
+       en:"College students are increasingly aware that they can realize greatest potentials if they align their personal aspiration with broader needs of society.",
+       zh:"大学生越来越意识到，若把个人志向与更广泛的社会需求结合起来，就能实现自身最大的潜力。",
+       theme:"个人理想 · 社会担当",
+       solution:[
+         {head:"引述趋势",body:"点明当代大学生逐渐认识到个人发展与社会需求密不可分。"},
+         {head:"分析道理",body:"脱离社会需要的个人方向容易受限；契合社会需求能获得更多动力、平台与资源，个人价值也在贡献中实现。"},
+         {head:"升华总结",body:"把个人奋斗融入时代与社会，在服务他人、贡献国家的过程中实现最大潜力。"}
+       ],
+       pattern:"价值判断型议论文，按“现象认知 → 道理分析 → 价值升华”展开；青年担当与个人价值是六级常考主题。",
+       why:"引导青年把个人理想融入国家发展，呼应就业导向、价值观教育与青年担当要求；在职业选择多元化的背景下，题目强调个人与社会的统一，避免精致利己，鼓励到社会需要的地方成长。",
+       advice:"积累 aspiration, potential, align, contribution, society 等词；避免空谈理想，给出把个人方向对接社会需求的具体方式；结尾落到行动与担当。"
+      }
+    ],
+    deep:[
+      {title:"六级作文 · 命题深度剖析",sub:"结合考试大纲、政策导向、时代热点与历年真题脉络",
+       pts:[
+        {h:"大纲要求",p:"六级写作要求能就较复杂话题展开有深度的论述（不少于 150 词）；考查思辨能力、论据支撑、段落层次与书面表达的准确性与得体性。"},
+        {h:"政策与育人导向",p:"命题紧扣高等教育改革、科技自立自强、国际传播能力建设与青年担当，引导考生把个人发展融入国家和社会需要；价值取向上强调责任、视野与行动。"},
+        {h:"时代热点",p:"人工智能与技术变革对学科和职业的影响、讲好中国故事与跨文化传播、个人理想对接社会需求，都是当下大学生必须面对的现实议题，题目具有很强的现实针对性。"},
+        {h:"历年真题脉络",p:"六级作文常为现象解释、观点论证、问题对策型，话题贴近大学生成长与社会发展；区分度在于观点是否清晰、论据是否具体、论证是否有层次，而非单纯语言华丽。"},
+        {h:"备考方向",p:"熟悉教育、科技、文化传播、职业规划类话题；按“观点句 + 论据 + 小结”组织段落；论据尽量具体化、贴近现实；避免口号化和模板堆砌，注意句式变化与衔接词使用。"}
+       ]}
+    ]
+  }
+}
+};
+
+/* ==================== 状态 ==================== */
+const state={level:"cet4",section:"translate",passage:0,essayIdx:0};
+const main=document.getElementById("main");
+
+/* ---------- 翻译视图 ---------- */
+function renderTranslate(){
+  const list=DATA[state.level].translate;
+  if(state.passage>=list.length) state.passage=0;
+  let tabs=`<div class="passage-tabs">`;
+  list.forEach((p,i)=>{tabs+=`<button class="ptab ${i===state.passage?"active":""}" data-pi="${i}"><div class="cn">${p.cn}</div><div class="en">${p.en}</div></button>`;});
+  tabs+=`</div><div id="passageWrap"></div>`;
+  main.innerHTML=tabs;
+  renderPassage(state.passage);
+  main.querySelectorAll(".ptab").forEach(b=>{
+    b.onclick=()=>{state.passage=+b.dataset.pi;renderTranslate();toast(`已切换到「${list[state.passage].cn}」`);};
+  });
+}
+
+function renderPassage(pi){
+  const p=DATA[state.level].translate[pi];
+  let html=`<div class="card">
+    <div class="passage-head">
+      <span class="passage-chip">${p.cn}</span>
+      <div class="head-actions">
+        <button class="btn btn-primary" onclick="speakPassage(${pi})">🔊 朗读全文</button>
+        <button class="btn" onclick="toggleAll(${pi},true)">翻开全部译文</button>
+        <button class="btn btn-ghost" onclick="toggleAll(${pi},false)">收起全部译文</button>
+      </div>
+    </div>`;
+  p.sentences.forEach((s,si)=>{
+    html+=`
+    <div class="sent" style="animation-delay:${si*70}ms" data-pi="${pi}" data-si="${si}">
+      <div class="sent-head">
+        <span class="idx">${si+1}</span>
+        <span class="zh">${s.zh}</span>
+      </div>
+      <div class="ref-card" id="ref-${pi}-${si}">
+        <button class="ref-cover" onclick="toggleRef(${pi},${si})">
+          <span>🎴 参考译文 · 点击翻开</span><span class="chev">▸</span>
+        </button>
+        <div class="ref-panel" hidden>
+          <span class="ref-label">参考译文 REFERENCE</span>
+          <p class="en">${s.en}</p>
+          <div class="ref-actions"><button class="btn btn-gold" onclick="speakRef(${pi},${si})">🔊 朗读参考译文</button></div>
+        </div>
+      </div>
+      <div class="ans">
+        <textarea id="ans-${pi}-${si}" placeholder="写下这句的英文译文……"></textarea>
+        <div class="ans-actions">
+          <button class="btn" onclick="speakOwn(${pi},${si})">🔊 朗读我的译文</button>
+          <button class="btn btn-primary" onclick="judge(${pi},${si})">✍️ 判分</button>
+          <span class="score-badge" id="badge-${pi}-${si}" hidden></span>
+        </div>
+        <div class="kw-feedback" id="kw-${pi}-${si}" hidden></div>
+      </div>
+    </div>`;
+  });
+  html+=`<div class="passage-foot">${p.en}</div></div>`;
+  // 翻译板块专属剖析
+  DATA[state.level].translateDeep.forEach(a=>{
+    const pts=a.pts.map(t=>`<div class="pt"><b>${t.h}</b>　${t.p}</div>`).join("");
+    html+=`<div class="deep-card"><h2>${a.title}</h2><div class="sub">${a.sub}</div>${pts}</div>`;
+  });
+  document.getElementById("passageWrap").innerHTML=html;
+}
+
+function toggleRef(pi,si){
+  const card=document.getElementById(`ref-${pi}-${si}`);
+  const panel=card.querySelector(".ref-panel");
+  panel.hidden=!panel.hidden;
+  card.classList.toggle("flipped",!panel.hidden);
+  toast(panel.hidden?"参考译文已收起":"参考译文已翻开");
+}
+function toggleAll(pi,open){
+  const p=DATA[state.level].translate[pi];
+  p.sentences.forEach((_,si)=>{
+    const card=document.getElementById(`ref-${pi}-${si}`);
+    card.querySelector(".ref-panel").hidden=!open;
+    card.classList.toggle("flipped",open);
+  });
+  toast(open?"已翻开全部参考译文":"已收起全部参考译文");
+}
+
+/* ---------- 作文视图 ---------- */
+function renderEssay(){
+  const d=DATA[state.level].essay;
+  if(state.essayIdx>=d.list.length) state.essayIdx=0;
+  let tabs=`<div class="passage-tabs essay-tabs">`;
+  d.list.forEach((e,i)=>{tabs+=`<button class="ptab ${i===state.essayIdx?"active":""}" data-ei="${i}"><div class="cn">${e.cn}</div><div class="en">题目 ${e.no}</div></button>`;});
+  tabs+=`</div><div id="essayWrap"></div>`;
+  main.innerHTML=tabs;
+  renderEssayCard(state.essayIdx);
+  main.querySelectorAll(".ptab").forEach(b=>{
+    b.onclick=()=>{state.essayIdx=+b.dataset.ei;renderEssay();toast(`已切换到「${d.list[state.essayIdx].cn}」`);};
+  });
+}
+
+function renderEssayCard(ei){
+  const e=DATA[state.level].essay.list[ei];
+  const solution=e.solution.map(o=>`<div class="outline-step"><div class="head">${o.head}</div><p>${o.body}</p></div>`).join("");
+  let html=`
+  <div class="essay-card">
+    <div class="essay-head">
+      <span class="no">题目 ${e.no}</span>
+      <h3>${e.cn}</h3>
+      <div class="en-line">${e.en}</div>
+      <div class="zh-line">题干译意：${e.zh}</div>
+      <span class="theme">主题：${e.theme}</span>
+    </div>
+    <div class="essay-body">
+      <div class="block"><h4>题干解答 · 写作思路</h4>${solution}</div>
+      <div class="block"><h4>命题规律与历年脉络</h4><div class="policy-box"><p>${e.pattern}</p></div></div>
+      <div class="block"><h4>政策要求 · 大纲与热点解读</h4><div class="policy-box"><p>${e.why}</p></div></div>
+      <div class="block"><h4>备考建议</h4><div class="policy-box"><p>${e.advice}</p></div></div>
+    </div>
+  </div>`;
+  // 作文板块专属剖析
+  DATA[state.level].essay.deep.forEach(a=>{
+    const pts=a.pts.map(t=>`<div class="pt"><b>${t.h}</b>　${t.p}</div>`).join("");
+    html+=`<div class="deep-card"><h2>${a.title}</h2><div class="sub">${a.sub}</div>${pts}</div>`;
+  });
+  document.getElementById("essayWrap").innerHTML=html;
+}
+
+function render(){ state.section==="translate"?renderTranslate():renderEssay(); }
+
+/* ---------- 顶部切换 ---------- */
+document.querySelectorAll("#levelSeg button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#levelSeg button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state.level=b.dataset.level; state.section="translate"; state.passage=0; state.essayIdx=0;
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.section==="translate"));
+    render(); toast(`已切换到${b.textContent}，从翻译第一板块开始`);
+  };
+});
+document.querySelectorAll(".tab").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); state.section=b.dataset.section; render();
+    toast(b.textContent==="翻译训练"?"进入翻译训练":"进入作文指导");
+  };
+});
+
+/* ==================== 判分 ==================== */
+function judge(pi,si){
+  const s=DATA[state.level].translate[pi].sentences[si];
+  const ansEl=document.getElementById(`ans-${pi}-${si}`);
+  const badge=document.getElementById(`badge-${pi}-${si}`);
+  const kwBox=document.getElementById(`kw-${pi}-${si}`);
+  const ans=ansEl.value.toLowerCase().trim();
+  if(!ans){ badge.hidden=false; badge.className="score-badge lv"; badge.textContent="0 分"; kwBox.hidden=true; toast("请先输入译文再判分","error"); return; }
+  let hit=0; const miss=[];
+  s.kw.forEach(k=>{ans.includes(k)?hit++:miss.push(k);});
+  const cover=hit/s.kw.length;
+  const score=Math.round(cover*100);
+  const cls=score<60?"lv":score<80?"mid":"hi";
+  badge.hidden=false; badge.className=`score-badge ${cls}`; badge.textContent=`${score} 分`;
+  const hitTags=s.kw.filter(k=>ans.includes(k)).map(k=>`<span class="hit">✓ ${k}</span>`).join("");
+  const missTags=miss.map(k=>`<span class="miss">✗ ${k}</span>`).join("");
+  kwBox.hidden=false;
+  kwBox.innerHTML=`<div>要点覆盖 ${hit}/${s.kw.length}（${Math.round(cover*100)}%）</div><div class="kw-tags">${hitTags}${missTags}</div>`;
+  if(score<60){ playWarn(); toast(`得分 ${score} 分，低于 60，播放提示音`,"error"); }
+  else{ toast(`判分完成：${score} 分`,"success"); }
+}
+
+/* ==================== 语音朗读 ==================== */
+let voices=[];
+function refreshVoices(){ if("speechSynthesis" in window) voices=speechSynthesis.getVoices()||[]; }
+if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
+function pickVoice(){
+  return voices.find(v=>/en[-_]US/i.test(v.lang))
+      || voices.find(v=>/en[-_]GB/i.test(v.lang))
+      || voices.find(v=>/^en/i.test(v.lang))
+      || null;
+}
+function speakQueue(items){
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持语音朗读，请换系统浏览器打开","error"); return; }
+  if(!items||!items.length) return;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  let i=0;
+  const next=()=>{
+    if(i>=items.length) return;
+    const u=new SpeechSynthesisUtterance(items[i]);
+    u.lang="en-US"; u.rate=0.95; u.pitch=1; u.volume=1;
+    const v=pickVoice(); if(v) u.voice=v;
+    let done=false;
+    const finish=()=>{ if(done) return; done=true; i++; setTimeout(next,180); };
+    u.onstart=()=>{ if(i===0) toast("🔊 开始朗读英文","success"); };
+    u.onend=finish; u.onerror=finish;
+    try{ speechSynthesis.speak(u); }catch(e){ finish(); }
+  };
+  next();
+}
+function speak(text){ speakQueue([text]); }
+function speakRef(pi,si){ speak(DATA[state.level].translate[pi].sentences[si].en); }
+function speakOwn(pi,si){
+  const t=document.getElementById(`ans-${pi}-${si}`).value.trim();
+  if(!t){ toast("先写下你的译文，再朗读哦","error"); return; }
+  speak(t);
+}
+function speakPassage(pi){ speakQueue(DATA[state.level].translate[pi].sentences.map(s=>s.en)); }
+
+/* 低分告警音频 */
+const warnAudio=document.getElementById("warnAudio");
+function playWarn(){
+  warnAudio.currentTime=0;
+  warnAudio.play().catch(()=>toast("提示音播放失败","error"));
+}
+
+/* ==================== 主题切换 ==================== */
+const themeMenu=document.getElementById("themeMenu");
+document.getElementById("themeBtn").onclick=(e)=>{e.stopPropagation();themeMenu.classList.toggle("show");};
+document.addEventListener("click",()=>themeMenu.classList.remove("show"));
+document.querySelectorAll(".theme-menu .t").forEach(t=>{
+  t.onclick=(e)=>{
+    e.stopPropagation();
+    document.documentElement.dataset.theme=t.dataset.theme;
+    themeMenu.classList.remove("show");
+    toast("主题已切换："+t.textContent.trim());
+  };
+});
+
+/* ==================== 开机动画：5 秒自动进入，可跳过 ==================== */
+const splash=document.getElementById("splash");
+let entered=false;
+function enterMain(){
+  if(entered) return; entered=true;
+  splash.classList.add("hide");
+  setTimeout(()=>splash.remove(),500);
+}
+const splashTimer=setTimeout(enterMain,5000);
+document.getElementById("skipBtn").onclick=()=>{ clearTimeout(splashTimer); enterMain(); };
+
+render();
+</script>
+</body>
+</html>
