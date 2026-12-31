@@ -2155,13 +2155,14 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     repBtn.disabled = true;
     repMsg('正在寄出…');
 
+    var MAIL = ['2997054180', 'qq.com'].join('@');
     var payload = {
       name: who,
-      message: words,
+      email: MAIL,
+      message: words + '\n\n（写自：致玉宝老师 · 2027新年快乐）',
       _subject: '回一封信 · 2027 新年好（' + who + '）',
       _template: 'table',
-      _captcha: 'false',
-      '写自': '致玉宝老师 · 2027新年快乐'
+      _captcha: 'false'
     };
 
     var isWX = /MicroMessenger/i.test(navigator.userAgent);
@@ -2198,8 +2199,9 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
       }).then(function(r){
         clearTimeout(timer);
         if(!r.ok){ var e = new Error('http'); e.status = r.status; throw e; }
-        return r.json();
-      }).then(function(){
+        return r.json().catch(function(){ return {}; });
+      }).then(function(j){
+        if(j && String(j.success) === 'false'){ throw new Error('rejected'); }
         succeed('已寄出，收件人收到了 ✔');
       }).catch(function(err){
         clearTimeout(timer);
@@ -2228,6 +2230,7 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
       f.style.display = 'none';
       var fields = {
         name: payload.name,
+        email: payload.email,
         message: payload.message,
         _subject: payload._subject,
         _template: 'table',
