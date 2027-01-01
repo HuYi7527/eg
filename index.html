@@ -551,6 +551,18 @@ body.ready .vrail{opacity:1;}
 .goat-frame.in{transform:perspective(900px) rotateX(0) scale(1) rotate(-1.2deg);opacity:1;}
 .goat-frame img{display:block;width:100%;height:auto;border-radius:2px;}
 .goat-frame::after{content:"";position:absolute;inset:9px;border-radius:2px;box-shadow:inset 0 0 34px rgba(80,20,10,.22);pointer-events:none;}
+.goat-frame{cursor:pointer;}
+.goat-frame img{transition:filter .5s ease;}
+.goat-frame:hover img{filter:saturate(1.06) brightness(1.04);}
+.goat-frame .gp-tap{
+  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+  z-index:3;white-space:nowrap;pointer-events:none;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-indent:.22em;
+  color:rgba(255,248,232,.95);padding:3px 10px;border-radius:20px;
+  background:rgba(90,20,16,.5);border:1px solid rgba(255,214,150,.35);
+  animation:tapBreath 2.8s ease-in-out infinite;
+}
+@keyframes tapBreath{0%,100%{opacity:.55;}50%{opacity:.95;}}
 .goat-cap{margin-top:13px;font-family:var(--sans);font-size:11.5px;letter-spacing:.26em;color:#a5835c;text-indent:.26em;}
 
 #letter{--fs:1;}
@@ -691,6 +703,40 @@ body.ready .bottombar{opacity:1;transform:none;}
   transition:transform .2s,background .25s;
 }
 .m-done-btn:active{transform:scale(.96);background:#f6e7cc;}
+/* 版权框内的回信入口：一个超链接，点开才出现表单 */
+.m-reply-open{margin:16px 0 2px;text-align:center;}
+.m-reply-link{
+  display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.1em;
+  color:#9a4a2c;text-decoration:none;padding:6px 10px;border-radius:20px;
+  border-bottom:1px dashed rgba(154,74,44,.45);transition:color .2s,background .2s;
+}
+.m-reply-link:hover{color:#7a2f18;background:rgba(255,232,196,.55);}
+.m-reply-link:active{transform:scale(.97);}
+/* 版权框内的回信区（浅色底） */
+.m-reply{
+  margin:18px -4px 4px;padding:16px 14px 12px;border-radius:10px;
+  background:rgba(255,251,242,.6);border:1px solid rgba(180,140,90,.28);
+}
+.m-reply-title{
+  text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.26em;text-indent:.26em;
+  color:#7a3b28;
+}
+.m-reply-line{
+  margin:8px auto 12px;max-width:34em;text-align:center;font-size:11.5px;line-height:1.8;
+  color:rgba(90,60,44,.72);letter-spacing:.02em;
+}
+.m-reply .rc-tip{min-height:18px;margin-top:10px;font-size:11.5px;line-height:1.6;color:#8a4a34;letter-spacing:.03em;}
+.m-reply .compose-bar{justify-content:flex-end;}
+.m-reply .rc-btn{min-width:112px;padding:8px 16px;font-size:12px;}
+.m-reply .compose textarea{background:#fffdf7;}
+.m-reply .compose-name input{
+  width:100%;box-sizing:border-box;padding:10px 12px;border-radius:4px;
+  background:#fffdf7;border:1px solid rgba(180,140,90,.4);color:#3b2420;
+  font-family:var(--sans);font-size:13px;outline:none;
+}
+.m-reply .compose-name input::placeholder{color:rgba(120,86,66,.5);}
+.m-reply .compose-bar #replyCount{font-family:var(--sans);font-size:10.5px;color:rgba(120,86,66,.7);}
+
 .m-foot{
   margin-top:16px;text-align:center;font-family:var(--sans);font-size:10.5px;
   letter-spacing:.14em;color:#9a8168;position:relative;z-index:2;
@@ -703,6 +749,65 @@ body.ready .bottombar{opacity:1;transform:none;}
 .modal-x:active{transform:scale(.9);}
 
 /* ===== 竖幅大字 ===== */
+/* ===== 点贺图弹出的祝语大字 ===== */
+#goatPop{
+  position:fixed;inset:0;z-index:86;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .5s ease;padding:24px;
+}
+#goatPop.on{opacity:1;}
+#goatPop .gp-veil{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 46%,rgba(96,18,20,.86) 0%,rgba(58,10,12,.92) 52%,rgba(30,6,8,.96) 100%);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+#goatPop .gp-rays{
+  position:absolute;width:170vmax;height:170vmax;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  background:conic-gradient(from 0deg,rgba(255,220,150,.16) 0 5deg,transparent 5deg 26deg);
+  animation:spin 40s linear infinite;opacity:.85;
+}
+#goatPop .gp-inner{position:relative;z-index:2;text-align:center;}
+#goatPop .gp-big{display:flex;justify-content:center;gap:.1em;}
+#goatPop .gp-big span{
+  display:inline-block;
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(46px,15vw,104px);line-height:1.1;
+  background:linear-gradient(180deg,#fff7dc 0%,#ffe08a 34%,#f5b64a 62%,#fff2c8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 26px rgba(255,196,90,.42);
+  filter:drop-shadow(0 3px 0 rgba(120,40,20,.42)) drop-shadow(0 0 22px rgba(255,190,90,.6));
+  opacity:0;transform:translateY(26px) scale(.82) rotate(-6deg);
+  animation:gpChar .78s cubic-bezier(.18,.9,.24,1) forwards;
+}
+#goatPop .gp-big span:nth-child(1){animation-delay:.04s;}
+#goatPop .gp-big span:nth-child(2){animation-delay:.16s;}
+#goatPop .gp-big span:nth-child(3){animation-delay:.28s;}
+#goatPop .gp-big span:nth-child(4){animation-delay:.40s;}
+@keyframes gpChar{
+  60%{opacity:1;transform:translateY(-8px) scale(1.06) rotate(1deg);}
+  100%{opacity:1;transform:none;}
+}
+#goatPop .gp-who{
+  margin-top:14px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(17px,5vw,26px);letter-spacing:.62em;text-indent:.62em;
+  color:#ffe9b8;text-shadow:0 0 18px rgba(255,190,90,.55);
+  opacity:0;animation:gpFade .7s ease .62s forwards;
+}
+#goatPop .gp-rule{
+  margin:16px auto 14px;width:min(58vw,240px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,214,150,.85),transparent);
+  opacity:0;animation:gpFade .7s ease .7s forwards;
+}
+#goatPop .gp-note{
+  margin:0 auto;max-width:24em;
+  font-family:var(--sans);font-size:clamp(12.5px,3.5vw,15px);line-height:1.95;
+  letter-spacing:.08em;color:rgba(255,240,214,.92);
+  text-shadow:0 1px 10px rgba(0,0,0,.45);
+  opacity:0;animation:gpFade .7s ease .82s forwards;
+}
+@keyframes gpFade{to{opacity:1;}}
+#goatPop.out{opacity:0;transition:opacity .62s ease;}
+
 #banner{
   position:fixed;inset:0;z-index:88;display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .55s ease;
@@ -1171,7 +1276,7 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     </div>
     <div class="tap-hint">轻 触 开 启</div>
     <div class="cover-clock" id="coverClock">
-      <b id="cdNum">10</b><span>秒后自动进信</span>
+      <b id="cdNum">15</b><span>秒后自动进信</span>
     </div>
   </div>
 </div>
@@ -1270,7 +1375,7 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
 
       <p>也是从那一声门响之后，我才真正收起了浮躁。后来我在自己的备考随笔里，原原本本写下过这样一段：</p>
 
-      <p class="quote">“没有在长夜痛哭的人不足以谈人生。很喜欢董卿老师的这句话。一个阶级要跨越另一个阶级是需要‘革命斗争’的，一路上的辛苦也只有自己知道。冬天起不来，靠意识督促自己起来学习，起得最早，回去最晚，每天玩手机不超过一个小时，背哑的嗓子，坐那不……长出来的赘肉，烦躁焦虑的心情，一件件一桩桩现在回过头来看，都感觉自己很厉害又很心酸。不停的耕耘终会有收获的。”</p>
+      <p class="quote">“没有在长夜痛哭的人不足以谈人生。很喜欢董卿老师的这句话。一个阶级要跨越另一个阶级是需要‘革命斗争’的，一路上的辛苦也只有自己知道。冬天起不来，靠意识督促自己起来学习，起得最早，回去最晚，每天玩手机不超过一个小时，背哑的嗓子，坐那不动长出的赘肉，烦躁焦虑的心情，一件件一桩桩现在回过头来看，都感觉自己很厉害又很心酸。不停的耕耘终会有收获的。”</p>
 
       <p>这段话，说的是我自己，也说尽了那段日子。而那段最难的路，幸运的不是一个人在走。</p>
 
@@ -1323,8 +1428,9 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
       <p class="big">感谢您认真读到这里。</p>
 
       <div class="goat-block">
-        <div class="goat-frame" id="goatFrame">
+        <div class="goat-frame" id="goatFrame" role="button" tabindex="0" aria-label="点一下，看新年祝语">
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HsbEbSAB9o72UzxHm3Ac99HSnac" alt="丁未羊年">
+          <span class="gp-tap">轻 点 一 下 · 有 一 句 祝 福</span>
         </div>
         <div class="goat-cap">丁未羊年 · 一声新年好</div>
       </div>
@@ -1355,25 +1461,9 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
 
     <div class="read-done">
       <button class="rd-btn" id="readDone">我 读 完 了 · 回 到 开 头</button>
-      <div class="rd-hint">看完这一整封，点一下回到开头，或去底下回一句</div>
+      <div class="rd-hint">看完这一整封，点一下回到开头；有话想说，可在页脚版权信息里留一句</div>
     </div>
   </div>
-
-  <section class="reply-card" id="replyCard">
-    <div class="rc-kicker">读 完 了 · 回 一 句</div>
-    <p class="rc-line">这页不留访客记录。您写下的名字和这句话，会直接寄到网页开发者那里。</p>
-    <div class="compose">
-      <textarea id="replyText" maxlength="200" placeholder="优秀的作者，新年快乐！"></textarea>
-      <div class="compose-name" id="nameRow">
-        <input id="replyName" maxlength="16" placeholder="写一下您的名字">
-      </div>
-      <div class="compose-bar">
-        <span id="replyCount">0 / 200</span>
-        <button class="rc-btn" id="replySend">寄 出 这 句 话</button>
-      </div>
-    </div>
-    <div class="rc-tip" id="replyTip"></div>
-  </section>
 
   <section class="fortune" id="fortune">
     <div class="ft-head">岁 朝 抽 签<span>丁未羊年 · 一签一问</span></div>
@@ -1419,6 +1509,18 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
       </div>
     </div>
     <div class="roller"></div>
+  </div>
+</div>
+
+<!-- ===== 点贺图弹出的祝语 ===== -->
+<div id="goatPop" aria-hidden="true">
+  <div class="gp-veil"></div>
+  <div class="gp-rays"></div>
+  <div class="gp-inner">
+    <div class="gp-big"><span>元</span><span>旦</span><span>快</span><span>乐</span></div>
+    <div class="gp-who">玉 宝 老 师</div>
+    <div class="gp-rule"></div>
+    <div class="gp-note" id="gpNote"></div>
   </div>
 </div>
 
@@ -1475,13 +1577,32 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
         <div class="row"><dt>页面用途</dt><dd>一封私人贺年信，仅赠与玉宝老师本人；不作商用，不含推广与广告。</dd></div>
         <div class="row"><dt>影像素材</dt><dd>页面照片由作者本人提供，仅限本页使用，请勿单独截取、另作传播。</dd></div>
         <div class="row"><dt>背景音乐</dt><dd>一首《起风了》，作者自选的音频片段，仅在本页随页面播放；右上角可随时暂停。</dd></div>
-        <div class="row"><dt>技术适配</dt><dd>单文件页面，支持手机、电脑与微信内置浏览器；音乐需先点开信封一次方可播放。</dd></div>
+        <div class="row"><dt>技术实现</dt><dd>单文件 HTML5 页面；样式由原生 CSS3 编写，交互由原生 JavaScript 驱动，未引入第三方框架与统计脚本；图片、音频均经内部托管，在浏览器内直接渲染。</dd></div>
+        <div class="row"><dt>运行适配</dt><dd>响应式版式，兼容手机、电脑与微信内置浏览器；背景音乐需先点开信封一次方可播放。</dd></div>
         <div class="row"><dt>使用许可</dt><dd>欢迎整页转发；请勿裁剪、删改、去除署名与页脚信息。</dd></div>
         <div class="row"><dt>隐私声明</dt><dd>本页不设账号、不写入本地存储、不记录访客来源与位置；只有在您主动写下名字与一句话、并亲手点下“寄出”时，这两样内容才会发送给作者。</dd></div>
       </dl>
+      <div class="m-reply-open">
+        <a href="javascript:void(0)" class="m-reply-link" id="replyOpen">有话想对作者说一句 ›</a>
+      </div>
+      <div class="m-reply" id="replyBox" hidden>
+        <div class="m-reply-title">留 一 句 话 给 作 者</div>
+        <p class="m-reply-line">不放在正文里。仅在您主动写下名字、点下“寄出”后，这两样内容才会发给作者；本页不记录其他信息。</p>
+        <div class="compose">
+          <textarea id="replyText" maxlength="200" placeholder="优秀的作者，新年快乐！"></textarea>
+          <div class="compose-name" id="nameRow">
+            <input id="replyName" maxlength="16" placeholder="写一下您的名字">
+          </div>
+          <div class="compose-bar">
+            <span id="replyCount">0 / 200</span>
+            <button class="rc-btn" id="replySend">寄 出 这 句 话</button>
+          </div>
+        </div>
+        <div class="rc-tip" id="replyTip"></div>
+      </div>
       <div class="m-foot">© 2027 · 一寸心意，留与此处</div>
       <div class="m-done">
-        <button class="m-done-btn" id="modalDone">我 读 完 了 · 回 到 开 头</button>
+        <button class="m-done-btn" id="modalDone">关 闭 本 页</button>
       </div>
     </div>
   </div>
@@ -1703,7 +1824,7 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
   var overTimer = null;
   window.addEventListener('click', function(e){
     if(!document.body.classList.contains('ready')) return;
-    if(e.target.closest && (e.target.closest('.music-btn') || e.target.closest('.bottombar') || e.target.closest('.modal') || e.target.closest('.totop'))) return;
+    if(e.target.closest && (e.target.closest('.music-btn') || e.target.closest('.bottombar') || e.target.closest('.modal') || e.target.closest('.fab-top'))) return;
     canvas.classList.add('over');
     canvas.classList.remove('fade');
     burst(e.clientX, Math.min(e.clientY, H*0.7), {kind:'peony'});
@@ -1768,6 +1889,103 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
   });
 
   /* ============ 开信流程 ============ */
+  /* 开机动效合成音效：火漆裂响、信纸摩挲、启明风铃 */
+  var Sfx = (function(){
+    var ctx = null;
+    function ac(){
+      if(!ctx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        ctx = new AC();
+      }
+      if(ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function noiseBuf(sec){
+      var c = ac(); if(!c) return null;
+      var buf = c.createBuffer(1, Math.floor(c.sampleRate*sec), c.sampleRate);
+      var d = buf.getChannelData(0);
+      for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+      return buf;
+    }
+    function crack(){
+      var c=ac(); if(!c) return; var t=c.currentTime;
+      var src=c.createBufferSource(); src.buffer=noiseBuf(.22);
+      var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(2200,t); bp.Q.value=1.2;
+      var g=c.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+      src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(t+.24);
+      var o=c.createOscillator(); o.type='sine';
+      o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(58,t+.18);
+      var og=c.createGain(); og.gain.setValueAtTime(.16,t); og.gain.exponentialRampToValueAtTime(.0001,t+.2);
+      o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+.22);
+    }
+    function rustle(){
+      var c=ac(); if(!c) return; var t=c.currentTime;
+      var src=c.createBufferSource(); src.buffer=noiseBuf(.5);
+      var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=.8;
+      bp.frequency.setValueAtTime(700,t); bp.frequency.exponentialRampToValueAtTime(1900,t+.4);
+      var g=c.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.15,t+.08); g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+      src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(t+.55);
+    }
+    function chime(){
+      var c=ac(); if(!c) return; var t=c.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach(function(f,i){
+        var o=c.createOscillator(); o.type='sine'; o.frequency.value=f;
+        var g=c.createGain(); var st=t+i*.12;
+        g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(.11,st+.03); g.gain.exponentialRampToValueAtTime(.0001,st+1.1);
+        o.connect(g); g.connect(c.destination); o.start(st); o.stop(st+1.2);
+      });
+    }
+    /* 签筒摇动：木签相碰的脆响 + 筒体低频 */
+    function woodTick(c, t, f){
+      var src=c.createBufferSource(); src.buffer=noiseBuf(.07);
+      var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=f; bp.Q.value=5.5;
+      var g=c.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.2,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.075);
+      src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(t+.09);
+    }
+    function shake(){
+      var c=ac(); if(!c) return; var t=c.currentTime;
+      [0,.085,.17,.245,.32,.4,.48,.56,.64,.73,.82].forEach(function(dt){
+        woodTick(c, t+dt, 900+Math.random()*1500);
+      });
+      var o=c.createOscillator(); o.type='triangle';
+      o.frequency.setValueAtTime(215,t); o.frequency.exponentialRampToValueAtTime(148,t+.8);
+      var g=c.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.06,t+.09); g.gain.exponentialRampToValueAtTime(.0001,t+.86);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.88);
+    }
+    /* 出签：一串明亮上行音 */
+    function draw(){
+      var c=ac(); if(!c) return; var t=c.currentTime+.1;
+      [783.99, 987.77, 1174.66, 1567.98].forEach(function(f,i){
+        var o=c.createOscillator(); o.type='sine'; o.frequency.value=f;
+        var g=c.createGain(); var st=t+i*.09;
+        g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(.1,st+.022); g.gain.exponentialRampToValueAtTime(.0001,st+.95);
+        o.connect(g); g.connect(c.destination); o.start(st); o.stop(st+1.05);
+      });
+    }
+    /* 一声锣：低频撞击 + 金属泛音 */
+    function gong(){
+      var c=ac(); if(!c) return; var t=c.currentTime;
+      var o=c.createOscillator(); o.type='sine';
+      o.frequency.setValueAtTime(196,t); o.frequency.exponentialRampToValueAtTime(146,t+1.5);
+      var g=c.createGain(); g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.16,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+2.1);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+2.2);
+      [392, 587.33, 880].forEach(function(f,i){
+        var oo=c.createOscillator(); oo.type='sine'; oo.frequency.value=f;
+        var gg=c.createGain(); var st=t+i*.02;
+        gg.gain.setValueAtTime(.0001,st); gg.gain.exponentialRampToValueAtTime(.05,st+.03);
+        gg.gain.exponentialRampToValueAtTime(.0001,st+1.3+i*.2);
+        oo.connect(gg); gg.connect(c.destination); oo.start(st); oo.stop(st+1.8+i*.2);
+      });
+    }
+    return { crack:crack, rustle:rustle, chime:chime, shake:shake, draw:draw, gong:gong };
+  })();
+
   var cover = document.getElementById('cover');
   var main = document.getElementById('main');
   var whiteout = document.getElementById('whiteout');
@@ -1811,9 +2029,11 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     clearTimeout(idleTimer);
     document.getElementById('danmaku').innerHTML = '';
 
+    if(Sfx) Sfx.crack();
     cover.classList.add('opening');
+    setTimeout(function(){ if(Sfx) Sfx.rustle(); }, 300);
     setTimeout(function(){ cover.classList.add('lift'); }, 940);
-    setTimeout(function(){ whiteout.classList.add('on'); }, 1130);
+    setTimeout(function(){ if(Sfx) Sfx.chime(); whiteout.classList.add('on'); }, 1130);
     setTimeout(function(){
       cover.style.display = 'none';
       main.classList.add('show');
@@ -1835,8 +2055,8 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     }, 7600);
   }
 
-  /* 10 秒倒计时，到点自动进信 */
-  var cdLeft = 10, cdTimer = null;
+  /* 15 秒倒计时，到点自动进信 */
+  var cdLeft = 15, cdTimer = null;
   var cdNum = document.getElementById('cdNum');
   function stopCountdown(){ if(cdTimer){ clearInterval(cdTimer); cdTimer = null; } }
   function startCountdown(){
@@ -1906,15 +2126,18 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     }, {passive:true});
   }
 
-  /* ============ 版权框里的我读完了 ============ */
+  /* ============ 版权框里的「关闭本页」 ============ */
   var modalDone = document.getElementById('modalDone');
   if(modalDone){
     modalDone.addEventListener('click', function(e){
       e.stopPropagation();
       if(typeof closeModal === 'function') closeModal();
-      showTip('已回到信的开头');
-      try{ window.scrollTo({top:0, behavior:'smooth'}); }
-      catch(err){ window.scrollTo(0,0); }
+      showTip('正在关闭本页…');
+      try{ window.open('', '_self'); window.close(); }catch(err){}
+      /* 多数手机浏览器（含微信）不允许脚本关页，仍在前台就告诉用户怎么关 */
+      setTimeout(function(){
+        showTip('没能自动关闭：手机浏览器不允许脚本关页，请点右上角「···」选择关闭', 3600);
+      }, 900);
     });
   }
 
@@ -2110,11 +2333,11 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
   tipEl.id = 'tip';
   document.body.appendChild(tipEl);
   var tipTimer = null;
-  function showTip(msg){
+  function showTip(msg, ms){
     tipEl.textContent = msg;
     tipEl.classList.add('on');
     clearTimeout(tipTimer);
-    tipTimer = setTimeout(function(){ tipEl.classList.remove('on'); }, 1900);
+    tipTimer = setTimeout(function(){ tipEl.classList.remove('on'); }, ms || 1900);
   }
 
   /* ============ 回信（直接寄出，不唤起邮箱） ============ */
@@ -2133,9 +2356,25 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
   }
   repUpdateCount();
   repText.addEventListener('input', repUpdateCount);
+
+  /* 版权框里的超链接：点开才显示回信表单 */
+  var replyOpen = document.getElementById('replyOpen');
+  var replyBox = document.getElementById('replyBox');
+  if(replyOpen && replyBox){
+    replyOpen.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      replyBox.hidden = false;
+      replyBox.classList.add('on');
+      replyOpen.style.display = 'none';
+      showTip('可以写一句了 · 写完点“寄出”');
+      setTimeout(function(){
+        try{ replyBox.scrollIntoView({behavior:'smooth', block:'center'}); }catch(err){}
+      }, 60);
+    });
+  }
   function repMsg(t, ok){
     repTip.textContent = t;
-    repTip.style.color = ok ? 'rgba(255,226,176,.92)' : 'rgba(246,228,192,.62)';
+    repTip.style.color = ok ? '#3f7a3f' : '#a33b2e';
   }
 
   repBtn.addEventListener('click', function(){
@@ -2156,13 +2395,13 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     repMsg('正在寄出…');
 
     var MAIL = ['2997054180', 'qq.com'].join('@');
+    var sentAt = new Date().toLocaleString('zh-CN');
     var payload = {
       name: who,
       email: MAIL,
-      message: words + '\n\n（写自：致玉宝老师 · 2027新年快乐）',
+      message: words + '\n\n寄出时间：' + sentAt + '\n（写自：致玉宝老师 · 2027新年快乐）',
       _subject: '回一封信 · 2027 新年好（' + who + '）',
-      _template: 'table',
-      _captcha: 'false'
+      _template: 'table'
     };
 
     var isWX = /MicroMessenger/i.test(navigator.userAgent);
@@ -2201,17 +2440,17 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
         if(!r.ok){ var e = new Error('http'); e.status = r.status; throw e; }
         return r.json().catch(function(){ return {}; });
       }).then(function(j){
-        if(j && String(j.success) === 'false'){ throw new Error('rejected'); }
-        succeed('已寄出，收件人收到了 ✔');
+        if(j && String(j.success) === 'false' && j.message){ throw new Error('rejected'); }
+        succeed('已寄出 ✔ 服务器已回执，这句话会直接送到作者邮箱。');
       }).catch(function(err){
         clearTimeout(timer);
         if(settled) return;
         if(attempt < maxTry){
-          repMsg('第 ' + attempt + ' 次没成：' + reason(err) + '，再试一次…', false);
+          repMsg('第 ' + attempt + ' 次没成：' + reason(err) + '。正在自动重试…', false);
           setTimeout(ajaxSend, 1000);
           return;
         }
-        repMsg('直连通道没通（' + reason(err) + '），换备用通道投递…', false);
+        repMsg('直连通道没通（' + reason(err) + '），改走备用通道…', false);
         formSend();
       });
     }
@@ -2233,9 +2472,7 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
         email: payload.email,
         message: payload.message,
         _subject: payload._subject,
-        _template: 'table',
-        _captcha: 'false',
-        '写自': payload['写自']
+        _template: 'table'
       };
       Object.keys(fields).forEach(function(k){
         var i = document.createElement('input');
@@ -2247,8 +2484,7 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
         if(!submitted || settled) return;      /* 忽略 iframe 初始 about:blank */
         settled = true;
         repBusy = false;
-        repMsg(isWX ? '已交给微信通道投递，请留意收件箱（通道不回执，这里无法百分百确认）'
-                    : '已交给备用通道投递，请留意收件箱（通道不回执，这里无法百分百确认）', true);
+        repMsg('已由备用通道发出（服务器不回执，请到作者邮箱核对是否收到）。', true);
         repBtn.textContent = '已 投 递';
       }
       ifr.addEventListener('load', onLoad);
@@ -2256,10 +2492,10 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
       setTimeout(function(){
         submitted = true;
         try{ f.submit(); }
-        catch(err){ fail('没有寄出去。原因：浏览器拦住了备用通道，请复制内容自行发送。'); }
+        catch(err){ fail('没有寄出去。原因：浏览器拦住了备用通道；您写的内容仍在框内，可再点一次重发。'); }
       }, 240);
       setTimeout(function(){
-        if(!settled){ fail('没有寄出去。原因：两个通道都没有回应（服务器连不上）。内容还在，点一次能再寄。'); }
+        if(!settled){ fail('没有寄出去。原因：两个通道都没有回应（服务器连不上或被拦截）。您写的内容仍保留在框内，可直接点“寄出”重发。'); }
       }, isWX ? 15000 : 12000);
     }
 
@@ -2267,6 +2503,73 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
   });
 
   /* ============ 岁朝抽签 ============ */
+  /* ============ 点贺图 · 每点一次一句祝福 ============ */
+  (function goatBless(){
+    var frame = document.getElementById('goatFrame');
+    var pop = document.getElementById('goatPop');
+    var note = document.getElementById('gpNote');
+    if(!frame || !pop || !note) return;
+
+    var GP = [
+      '愿您今年的每一天，都比去年更松快一点。',
+      '灯亮着，饭热着，人好好的——就是一个好年。',
+      '想教的书教得顺，想歇的时候歇得安心。',
+      '学生一茬一茬地走，您的好一年一年地留。',
+      '这一年，少些熬夜，多些早睡。',
+      '身体硬朗，心里宽敞，事事都顺。',
+      '山高水长，愿您想去的地方都去得成。',
+      '小店里人来人往，走的多是回头客。',
+      '家里的灯常亮，桌上的菜常热。',
+      '愿您的辛苦都算数，愿您的好都有回响。'
+    ];
+    var bag = [];
+    function shuffle(a){
+      for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+      return a;
+    }
+    function nextNote(){
+      if(!bag.length) bag = shuffle(GP.slice()).map(function(t){ return t; });
+      return bag.pop();
+    }
+    function replay(el){
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    }
+    var hideTimer = null, outTimer = null;
+    function hide(){
+      pop.classList.add('out');
+      pop.classList.remove('on');
+      pop.setAttribute('aria-hidden','true');
+      clearTimeout(outTimer);
+      outTimer = setTimeout(function(){ pop.classList.remove('out'); }, 720);
+    }
+    function show(){
+      note.textContent = nextNote();
+      clearTimeout(outTimer);
+      pop.classList.remove('out');
+      pop.classList.add('on');
+      pop.setAttribute('aria-hidden','false');
+      replay(pop.querySelector('.gp-big span:nth-child(1)'));
+      replay(pop.querySelector('.gp-big span:nth-child(2)'));
+      replay(pop.querySelector('.gp-big span:nth-child(3)'));
+      replay(pop.querySelector('.gp-big span:nth-child(4)'));
+      replay(pop.querySelector('.gp-who'));
+      replay(pop.querySelector('.gp-rule'));
+      replay(note);
+      if(Sfx) Sfx.gong();
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, 5000);   /* 5 秒自动消失 */
+    }
+    frame.addEventListener('click', function(e){
+      e.stopPropagation();          /* 不把点击算作页面别处的操作 */
+      show();
+    });
+    frame.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); show(); }
+    });
+  })();
+
   var FT = [
     {no:'〇一', rank:'上上签', title:'三阳开泰',
      poem:['日头初上九重天','一寸光阴一寸金','莫问前程多少里','春风先到读书人'],
@@ -2332,9 +2635,11 @@ body.ready .fortune{opacity:1;transform:none;transition-delay:.45s;}
     tube.classList.remove('draw','shake');
     void tube.offsetWidth;
     tube.classList.add('shake');
+    if(Sfx) Sfx.shake();
     setTimeout(function(){
       tube.classList.remove('shake');
       tube.classList.add('draw');
+      if(Sfx) Sfx.draw();
       ftRender(ftNext());
       ftCard.style.display = 'block';
       void ftCard.offsetWidth;
